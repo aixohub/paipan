@@ -49,6 +49,26 @@ var DZShengXiao =
     "狗",
     "猪"
 ];
+//天干五合直接用数字计算甲木0，己土5，数字加5就是干合
+//地支六合，没有数字规律
+//子0 丑1 寅2 卯3 辰4 巳5
+//午6 未7 申8 酉9 戌10 亥11
+var DZLiuHe = 
+[
+    1, //子0 丑1 合
+    0, //丑1 子0 合
+    11,//寅2 亥11合
+    10,//卯3 戌10合
+    9, //辰4 酉9 合
+    8, //巳5 申8 合
+    7, //午6 未7 合
+    6, //未7 午6 合
+    5, //申8 巳5 合
+    4, //酉9 辰4 合
+    3, //戌10 卯3 合
+    2  //亥11 寅2 合
+];
+
 //五行列表
 var WuXing = new Array(
         "木",  //0
@@ -1296,10 +1316,10 @@ function  GetGLPaiPanHTML(birthJD, strGender, strBirthShengFen, strBirthShiXian,
     if( "女" ==  bzpp.Gender)
     {
         strTemp = "坤造" + SpaceEN2;
-        strTemp += GetBoldText(GetRedText(JiaZi[bzpp.iNianJZ])) + SpaceEN2 + SpaceEN2 + SpaceEN2
-        +  GetBoldText(GetRedText(JiaZi[bzpp.iYueJZ]))  + SpaceEN2 + SpaceEN2 + SpaceEN2
-        +  GetBoldText(GetRedText(JiaZi[bzpp.iRiJZ]))  + SpaceEN2 + SpaceEN2 + SpaceEN2
-        +  GetBoldText(GetRedText(JiaZi[bzpp.iShiJZ])) ;
+        strTemp += GetBoldText(GetFuchsiaText(JiaZi[bzpp.iNianJZ])) + SpaceEN2 + SpaceEN2 + SpaceEN2
+        +  GetBoldText(GetFuchsiaText(JiaZi[bzpp.iYueJZ]))  + SpaceEN2 + SpaceEN2 + SpaceEN2
+        +  GetBoldText(GetFuchsiaText(JiaZi[bzpp.iRiJZ]))  + SpaceEN2 + SpaceEN2 + SpaceEN2
+        +  GetBoldText(GetFuchsiaText(JiaZi[bzpp.iShiJZ])) ;
     }
     else
     {
@@ -1906,7 +1926,7 @@ function GetJieQiArray(y)
     //测试
     for(var j=0; j<25; j++)
     {
-        console.log( JieQiMing[j%24] + ": " + JD.JD2str( arrayJQ[j] ) );
+        //console.log( JieQiMing[j%24] + ": " + JD.JD2str( arrayJQ[j] ) );
     }
     */
     //返回   

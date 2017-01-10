@@ -25,7 +25,7 @@ function InitGLYears()    //初始化时一次性调用
     {
         curOp = document.createElement('option');
         curOp.value = i;
-        curOp.text = i;
+        curOp.text = String(i);
         sYear.add(curOp, null);
     }
     //默认选择2000年
@@ -38,11 +38,12 @@ function InitGLDays() //初始化时一次性调用
     sDay.remove(0);
     //添加，2000年1月
     var nCount = 31;
+    var curOp;
     for(var i=1; i<=nCount; i++)
     {
         curOp = document.createElement('option');
         curOp.value = i;
-        curOp.text = i;
+        curOp.text = String(i);
         sDay.add(curOp, null);
     }
 }        

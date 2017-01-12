@@ -1307,7 +1307,7 @@ function  GetGLPaiPanHTML(birthJD, strGender, strBirthShengFen, strBirthShiXian,
               + theOB.Lleap + theOB.Lmc + "月 "
               + theOB.Ldc + "日 "
               + DiZhi[ (Math.floor((myDD.h+1)/2 )) % 12 ] + "时"
-              + " （黄帝" + String( theOB.Lyear0 + 1984 + 2698 ) + "年）";
+              + " （黄帝" + String( theOB.Lyear0 + 1984 + 2698 + 56 ) + "年）";//黄帝纪年比网上多56年
     //console.log( myDD.h );
     strResult += strTemp;
     strResult += "<br>";

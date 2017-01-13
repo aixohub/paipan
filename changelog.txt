@@ -9,4 +9,10 @@
 bazidata.js 和 hehun.js 中的黄帝纪年修正为再加 56 年，与派里记录一致。
 纳音合婚上限设置为 100 分，不再使用120上限分。
 八字合婚批语重新编写。
+hehun.js 拆为两个文件：hehun.js 和 hehundata.js 。
+
+2017.01.13
+加入合婚的头胎预估。
+加入农历时间合婚页面 hehunnl.htm 、hehunnl.js。
+
 

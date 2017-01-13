@@ -294,7 +294,11 @@ function GetHeHunHTML(bzppNan, bzppNv, bDraw, syCanvas)//排盘不用真太阳
         {
             strResult += "<li>运势匹配偏低，双方在工作事业、生活方式、持家理念、为人处世等方面可能存在分歧，" 
                     + "随着相处时间变长而呈现矛盾，需要注意协调缓解，以免脾气爆发。</li>";
-        }
+        } 
+        //头胎预估
+        strResult += "<li>头胎预估：如果成婚，并且男女双方出生时间都非常精确，头胎易生"
+                + GetTouTaiString(bzppNan, bzppNv)
+                + "。（<b>只有50%准确率，仅供娱乐，切勿当真。</b>）</li>";
     }
     strResult += "</ul>";
     ////////////////
@@ -958,3 +962,52 @@ var NaYinXingGe =
     "通常粗心大意，自我主义，只管自己想法，容易脱离实际。现实中通常难以实现其想法，容易出现婚姻不顺或离婚。"	//大海水
 ];
 
+//头胎孩子预估，返回值"儿子"或"女儿"
+function GetTouTaiString(bzppNan, bzppNv)
+{
+    var ttGender = "";
+    //男方日时的阴阳计数和女方日时的阴阳计数
+    var sumNan = 0;
+    var sumNv = 0;
+    //计算男命日柱和时柱五行
+    var nanRiWX = NaYinWuXing[ Math.floor(bzppNan.iRiJZ/2) ];
+    var nanShiWX = NaYinWuXing[ Math.floor(bzppNan.iShiJZ/2) ];
+    //女命日柱和时柱五行
+    var nvRiWX = NaYinWuXing[ Math.floor(bzppNv.iRiJZ/2) ];
+    var nvShiWX = NaYinWuXing[ Math.floor(bzppNv.iShiJZ/2) ];
+    //判断日时是否五行相同，五行相同则 sum 为0，代表阴
+    //计算男和
+    if( nanRiWX === nanShiWX )
+    {
+        sumNan = 0; //阴
+    }
+    else
+    {
+        //甲子序从0开始，加1，把甲子变成从1开始计数，单数为阳
+        sumNan = (bzppNan.iRiJZ + 1)%2 + (bzppNan.iShiJZ + 1)%2;
+        sumNan = sumNan % 2;    //0是阴，1是阳
+    }
+    //计算女和
+    if( nvRiWX === nvShiWX )
+    {
+        sumNv = 0;  //阴
+    }
+    else
+    {
+        sumNv = (bzppNv.iRiJZ + 1)%2 + (bzppNv.iShiJZ + 1)%2;
+        sumNv = sumNv % 2;  //0是阴，1是阳
+    }
+    //计算总和
+    var sumAll = (sumNan + sumNv) % 2;
+    //性别
+    if( 1 === sumAll )
+    {
+        ttGender = "儿子";
+    }
+    else
+    {
+        ttGender = "女儿";
+    }
+    //返回
+    return ttGender;
+}

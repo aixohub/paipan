@@ -288,11 +288,16 @@ function CalcHeHunPanPai()
             , bDraw, syCanvas); //后两个参数表示 是否绘图
             
     //补上运势合婚图的说明
-    var shuoming = document.getElementById("YunShiHeHunShuoMing");
-    shuoming.innerHTML = "运势匹配图说明：<br>" +
+    
+    if( 1 == bDraw  )//画图时才显示说明
+    {
+        //说明的文字段对象
+        var shuoming = document.getElementById("YunShiHeHunShuoMing");
+        shuoming.innerHTML = "运势匹配图说明：<br>" +
             "◆蓝色曲线代表男命运势，紫红色曲线代表女命运势，匹配时间段是从岁数小的那位20岁计算到80岁。<br>" +
             "◆绿色区域是协同部分，淡粉色条带是差异部分，绿色区域比粉红条块区域越大，代表运势匹配越好。<br>" +
             "◆垂直坐标是分值刻度，分值高的运势旺，分值低的运势差，如果出现分值低于0分，请注意防病防灾。" ;
+    };
 
     //执行自动复制到剪贴板，IE9和Chrome支持，火狐测试不行。
     document.execCommand("selectAll");  //全选

@@ -484,7 +484,8 @@ function GetYuanJuHeHunScore(bzppNan, bzppNv)
 }
 
 //////////////////////////////////
-//ysHeHun.score     综合运势分数
+//ysHeHun.score     综合加权分
+//ysHeHun.scoreAVG     运势匹配60年平均分
 //ysHeHun.startYear 起算年份，共计算60年运势合婚
 //ysHeHun.nanArray[60]  起算年份开始，60年男命元神分值
 //ysHeHun.nvArray[60]   起算年份开始，60年女命元神分值
@@ -496,7 +497,8 @@ function GetYuanJuHeHunScore(bzppNan, bzppNv)
 function CalcYunShiHeHunObject(bzppNan, bzppNv)
 {
     var ysHeHun = new Object();
-    ysHeHun.score = 0;
+    ysHeHun.score = 0;  //加权综合分
+    ysHeHun.scoreAVG = 0;
     ysHeHun.startYear = 0;
     ysHeHun.nanArray = new Array(60);
     ysHeHun.nvArray = new Array(60);
@@ -610,9 +612,12 @@ function CalcYunShiHeHunObject(bzppNan, bzppNv)
     {
         sumCha = 1;
     }
-    //计算运势合婚值 0 到 100 分
+    //计算运势合婚平均值 0 到 100 分
     var sc = 100.0 * sumTong / ( sumTong + sumCha );
-    ysHeHun.score = Math.floor( sc + 0.5 );    
+    ysHeHun.scoreAVG = Math.floor( sc + 0.5 );    
+    //计算加权匹配分
+    ysHeHun.score = CalcJiaQuanYunShiScore(ysHeHun.tongArray, ysHeHun.chaArray);
+    //返回对象
     return ysHeHun;
 }
 
@@ -859,6 +864,9 @@ function GetMingJuInfo(bzpp)
     var delta = (rzWX - rgWX + 5) % 5;
     strRet += "<li>夫妻关系：" + FuQiGong[delta] + "</li>";
     
+    //日柱干支冲合的批语
+    strRet += GetRiZhuChongHeStr(bzpp);
+    
     //年日关系
     //年柱五行和日柱五行
     var nianWX = NaYinWuXing[ Math.floor(bzpp.iNianJZ/2) ];
@@ -1010,4 +1018,157 @@ function GetTouTaiString(bzppNan, bzppNv)
     }
     //返回
     return ttGender;
+}
+
+/*
+旧版运势匹配没有加权，所有流年权重一样，男命四丁未和女命四壬寅的合婚
+纳音匹配度：101 极佳
+运势匹配度：91  极佳
+婚配综合分：96  极佳
+
+再举一例
+出生公历：1984年8月11日20时0分， 周六
+甲子 壬申 丁丑 庚戌
+出生公历：1992年1月27日2时0分， 周一
+辛未 辛丑 壬寅 辛丑
+******************************
+纳音匹配度：101	极佳
+运势匹配度：92	极佳
+婚配综合分：97	极佳
+******************************
+ *  运势匹配的92分是事实上的满分，到不了100分，需要调整
+加权方法，60年分5块，12年一段，分别加权，合计110%，稍微放大一下，把满分顶到100
+20-31   0.35
+32-43   0.35
+44-55   0.20
+56-67   0.12
+68-79   0.08
+ */
+//计算加权后的运势匹配分
+function CalcJiaQuanYunShiScore(tongArray, chaArray)
+{
+    var scoreRet = 0; //返回的加权分值
+    //分为五段
+    var Weight = [0.35, 0.35, 0.20, 0.12, 0.08];
+    var arrayScores = new Array(5);
+    //分为五段计算
+    var curSumTong = 0;
+    var curSumCha = 0;
+    for(var i=0; i<5; i++)
+    {
+        //当前12年的总同值，总差值
+        curSumTong = 0;
+        curSumCha = 0;
+        for(var j=0; j<12; j++)
+        {
+            //叠加
+            curSumTong += tongArray[i*12 + j];
+            curSumCha += chaArray[i*12 + j];
+        }
+        //计算当前12年内匹配分值
+        arrayScores[i] = 100 * curSumTong / (curSumTong +  curSumCha + 0.0001 ); //分母加小数，防止除0
+        //计算加权分值
+        scoreRet += (arrayScores[i] * Weight[i]);
+    }
+    //四舍五入
+    scoreRet = Math.floor( scoreRet + 0.5 );
+    //超100的按100计算
+    if( scoreRet > 100 )
+    {
+        scoreRet = 100;
+    }
+    
+    //返回
+    return scoreRet;
+}
+
+//根据八字排盘，统计天干和地支数目
+function CalcGanZhiCount(bzpp)
+{
+    //返回计数对象
+    var gzCount = new Object();
+    gzCount.ganArray = new Array(12);   //天干计数数组，末尾两个不用
+    gzCount.zhiArray = new Array(12);   //地支计数数组
+    for(var i=0; i<12; i++)//都初始化为0
+    {
+        gzCount.ganArray[i] = 0;
+        gzCount.zhiArray[i] = 0;
+    }
+    //四个天干计数
+    gzCount.ganNian = bzpp.iNianJZ % 10;
+    gzCount.ganArray[ gzCount.ganNian ] += 1;
+    gzCount.ganYue = bzpp.iYueJZ % 10;
+    gzCount.ganArray[ gzCount.ganYue ] += 1;
+    gzCount.ganRi = bzpp.iRiJZ % 10;
+    gzCount.ganArray[ gzCount.ganRi ] += 1;
+    gzCount.ganShi = bzpp.iShiJZ % 10;
+    gzCount.ganArray[ gzCount.ganShi ] += 1;
+    //四个地支计数
+    gzCount.zhiNian = bzpp.iNianJZ % 12;
+    gzCount.zhiArray[ gzCount.zhiNian ] += 1;
+    gzCount.zhiYue = bzpp.iYueJZ % 12;
+    gzCount.zhiArray[ gzCount.zhiYue ] += 1;
+    gzCount.zhiRi = bzpp.iRiJZ % 12;
+    gzCount.zhiArray[ gzCount.zhiRi ] += 1;
+    gzCount.zhiShi = bzpp.iShiJZ % 12;
+    gzCount.zhiArray[ gzCount.zhiShi ] += 1;
+    //返回计数
+    return gzCount;
+}
+//获取日柱干支冲合的批语
+function GetRiZhuChongHeStr(bzpp)
+{
+    //结果字符串
+    var strRet = "";
+    //计算干支计数
+    var gzCount = CalcGanZhiCount(bzpp);
+    //日支六冲
+    var riZhi = gzCount.zhiRi;
+    var rzLiuChong = (riZhi+6) % 12;
+    if( gzCount.zhiArray[ rzLiuChong ] > 0 )
+    {
+        //存在六冲位地支
+        strRet += "<li>日支遇冲：需要注意因六亲琐事与配偶产生的分歧、争吵，缓和家庭矛盾，以免影响婚姻质量。</li>";
+    }
+    //日支六合
+    var rzLiuHe = DZLiuHe[ riZhi ];
+    if( gzCount.zhiArray[ rzLiuHe ] > 0 )
+    {
+        strRet += "<li>日支六合：需要注意三角恋问题，妥善处理感情纠纷。</li>";
+    }
+    //日柱天干
+    var riGan = gzCount.ganRi;
+    //日干五合
+    var rgWuHe = (riGan+5) % 10;
+    if( gzCount.ganArray[ rgWuHe ] > 0 )
+    {
+        //存在日干五合
+        //判断是否争合，日干有两个以上，或五合的天干两个以上
+        if( (gzCount.ganArray[ rgWuHe ] >= 2)
+                || (gzCount.ganArray[riGan] >= 2) )
+        {
+            //存在争合
+            strRet += "<li>日干争合：需要注意三角恋问题，妥善处理感情纠纷。</li>";
+        }
+        else//没有争合，早恋早婚
+        {
+            //正常五合
+            strRet += "<li>日干五合：有早恋早婚倾向。</li>";
+        }
+    }
+    //送两个符法，申子辰家和，甲子辰孝顺
+    if(  ( gzCount.zhiArray[0]>0 )
+            && ( gzCount.zhiArray[4]>0 )
+            && ( gzCount.zhiArray[8]>0 ) )//子 0  辰4   申8
+    {
+        strRet += "<li>家和符：家庭通常比较和谐美满。</li>";
+    }
+    if(  ( gzCount.zhiArray[0]>0 )
+            && ( gzCount.zhiArray[4]>0 )
+            && ( gzCount.ganArray[0]>0 ) )//子 0  辰4   甲0
+    {
+        strRet += "<li>孝顺符：命主对父母长辈很孝顺。</li>";
+    }
+    //返回
+    return strRet;
 }

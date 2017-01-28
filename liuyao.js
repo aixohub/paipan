@@ -321,9 +321,16 @@ function InitChuShengNianFen()
     sGGMinute.selectedIndex = minute;
  }
 /////////////////////////////////////////////////////////////////
+//整个排盘文本
+var AllText = document.getElementById("AllText");
 //排盘
 function CalcLiuYaoPanPai()
 {
+    AllText.innerHTML = Test64GuaYi() + "<br>" +Test64Gua();
     
+    //执行自动复制到剪贴板，IE9和Chrome支持，火狐测试不行。
+    document.execCommand("selectAll");  //全选
+    document.execCommand("copy");       //复制
+    document.execCommand("unselect");   //不选中 
 }
 

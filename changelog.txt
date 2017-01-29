@@ -23,4 +23,11 @@ hehun.js 拆为两个文件：hehun.js 和 hehundata.js 。
 日干争合：注意三角恋
 日干化合：早恋早婚
 
+2017.01.25
+添加六爻文件 liuyao.htm、liuyaodata.js 、liuyao.js
+添加八卦排布、纳甲干支等。
+
+2017.01.28
+添加64卦排布、卦义。
+
 

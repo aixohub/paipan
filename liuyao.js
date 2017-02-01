@@ -326,7 +326,31 @@ var AllText = document.getElementById("AllText");
 //排盘
 function CalcLiuYaoPanPai()
 {
-    AllText.innerHTML = Test64GuaYi() + "<br>" +Test64Gua();
+    //根据时间进行排八字
+    var bzpp;
+    if(gbUseNongLi)
+    {
+        //使用农历时间排盘
+        bzpp = GetNNTimeBZPP();
+    }
+    else
+    {
+        //使用公历时间进行排盘
+        bzpp = GetGGTimeBZPP();
+    }
+    //生成基本的六爻对象，阴阳数组、动静数组，从下往上，序号0到5
+    var lyBasic = GetLiuYaoBasicObjectSGYG();//手工摇卦
+    //填充起卦占事、性别、出生年份
+    lyBasic.strZhanShi = document.getElementById("tZhanShi").value;
+    lyBasic.strGender = document.getElementById("sGender").value;
+    lyBasic.strShengNian = sShengNian.options[sShengNian.selectedIndex].text;
+    //起卦方式
+    lyBasic.strQiGuaFangShi = QiGuaFangShiStrs[0];//手工摇卦
+    
+    //根据八字对象、六爻基本对象，生成完整六爻对象
+    var lypp = GenFullLiuYaoPaiPan(bzpp, lyBasic);
+    //生成排盘字符串
+    AllText.innerHTML = GetLiuYaoHTML(bzpp, lypp);
     
     //执行自动复制到剪贴板，IE9和Chrome支持，火狐测试不行。
     document.execCommand("selectAll");  //全选
@@ -334,3 +358,75 @@ function CalcLiuYaoPanPai()
     document.execCommand("unselect");   //不选中 
 }
 
+//公历时间排盘
+function GetGGTimeBZPP()
+{    
+    var myJD = JD;
+    myJD.Y = Number(sGGYear.value);
+    myJD.M = Number(sGGMonth.value);
+    myJD.D = Number(sGGDay.value);
+    myJD.h = Number(sGGHour.value);
+    myJD.m = Number(sGGMinute.value);
+    myJD.s = 30;  //默认是30秒的排盘
+    //儒略日
+    var birthTime = myJD.toJD();
+    var bzpp =  CalcBaZiObject(birthTime, "男", 120, 0);//男女排盘没区别，只要四柱
+    return bzpp;
+}
+
+//农历时间排盘
+function GetNNTimeBZPP()
+{
+    //提取农历时间信息
+   var ixYue = Number( sNNMonth.selectedIndex ); //月序
+   var ixRi = Number( sNNDay.selectedIndex );    //日序
+   var hh = Number( sNNHour.options[ sNNHour.selectedIndex ].value );//小时 -1 到 22
+   var mm = Number( sNNMinute.selectedIndex ); //分钟 0 到 59
+   var ss = 30;  //默认按30秒
+   //计算儒略日
+   var birthTime = NongLiDayToJD(gCurNongLiYueBiao, ixYue, ixRi, hh, mm, ss);
+   var bzpp =  CalcBaZiObject(birthTime, "男", 120, 0);//男女排盘没区别，只要四柱
+   return bzpp;
+}
+
+//lyBasic.arrYinYang 阴阳数组6个元素
+//lyBasic.arrDongJing 动静数组6个元素
+//        手工爻的数组，少阴0，少阳1，老阴2，老阳3
+//lyBasic.arrShouGongYao 6个元素
+//根据手动摇的六次，生成基本六爻对象
+ function GetLiuYaoBasicObjectSGYG()
+ {
+    //基本对象
+    var lyBasic = new Object();
+    //阴阳数组
+    lyBasic.arrYinYang = new Array(6);
+    //动静数组
+    lyBasic.arrDongJing = new Array(6);
+    //手工爻的数组，少阴0，少阳1，老阴2，老阳3
+    lyBasic.arrShouGongYao = new Array(6);
+    //初始化为0
+    for(var i=0; i<6; i++)
+    {
+        lyBasic.arrYinYang[i] = 0;
+        lyBasic.arrDongJing[i] = 0;
+        lyBasic.arrShouGongYao[i] = 0;
+    }
+    //获取6个手工爻
+    lyBasic.arrShouGongYao[0] = document.getElementById("sLY1").value ;
+    lyBasic.arrShouGongYao[1] = document.getElementById("sLY2").value ;
+    lyBasic.arrShouGongYao[2] = document.getElementById("sLY3").value ;
+    lyBasic.arrShouGongYao[3] = document.getElementById("sLY4").value ;
+    lyBasic.arrShouGongYao[4] = document.getElementById("sLY5").value ;
+    lyBasic.arrShouGongYao[5] = document.getElementById("sLY6").value ;
+    //手工爻生成阴阳数组、动静数组
+    for(var i=0; i<6; i++)
+    {
+        //0是阴，1是阳
+        lyBasic.arrYinYang[i] = lyBasic.arrShouGongYao[i] % 2;
+        lyBasic.arrDongJing[i] = Math.floor(lyBasic.arrShouGongYao[i] / 2);
+    }
+    //返回
+     return lyBasic;
+ }
+ 
+ 

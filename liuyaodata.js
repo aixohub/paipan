@@ -406,7 +406,7 @@ var Array64GuaShiYi = [
     //001 011
     "雷泽归妹：上雷下泽，雷属木、泽属金，互相敌视，归妹出自典故“帝乙归妹”，商周两个仇家进行政治联姻，全是假话空话。此卦占事如放空炮，没戏。",
     //001 100
-    "雷山小过：上雷下山，暗喻上层着急要改主意，给上层一个台阶下，讳（huì）称小过，其实代表事物有大的转变。",
+    "雷山小过：上雷下山，决策者急着要改主意，讳称小过，其实代表事物有大的转变。",
     //001 101
     "雷火丰：上雷下火，丰是更多更加的意思。火上浇油，代表凶事更加紧急。",
     //001 110
@@ -436,7 +436,7 @@ var Array64GuaShiYi = [
     //011 000
     "泽地萃（cuì）：上泽下地，萃是水草茂盛的样子，欣欣向荣之意。代表利于生计大事，适合进取发展。",
     //011 001
-    "泽雷随（suí）：上泽下雷，泽金克雷木，雷消失在水泽之中，代表灾难和危险都过去了。",
+    "泽雷随（suí）：上泽下雷，随是立即的意思，泽金克雷木，雷立即消失在水泽之中，代表灾难和危险都过去了。",
     //011 010
     "泽水困：上泽下水，水困于泽内不流通。代表有志难伸，困惑之相。（这是六合卦，占婚恋吉。）", 
     //011 011
@@ -466,7 +466,7 @@ var Array64GuaShiYi = [
     //100 110
     "山风蛊（gǔ）：山下起风，蛊是害人邪术，意思是即将来临的不吉邪气，代表危机快要到来。", 
     //100 111
-    "山天大畜（xù）：上山下天，畜是畜牧，古代称君主为人牧，大畜是暗喻君主顺应天道管理百姓，意为大吉之相。",
+    "山天大畜（xù）：上山下天，畜是畜牧，古代称君主为人牧，大畜是比喻君主顺应天道管理百姓，意为大吉之相。",
     ////////////////////////////////
     //上离八卦
     //101 000
@@ -500,7 +500,7 @@ var Array64GuaShiYi = [
     //110 101
     "风火家人：上风下火，风助火势，既烧了家，又烧了人，代表家和人都有灾难，大不利之相。", 
     //110 110
-    "巽（xùn）为风：上风下风，双风皆动，代表事物发展、两方面势力同时变化之相。", 
+    "巽（xùn）为风：上风下风，双风皆动，代表事物发展双向变化之相。", 
     //110 111
     "风天小畜（xù）：天上起风，是快下雨或刮大风的征兆，风雨蓄力之意，代表将要出现危机的势头。", 
     ////////////////////////////////
@@ -514,7 +514,7 @@ var Array64GuaShiYi = [
     //111 011
     "天泽履（lǚ）：上天下泽，履是行走的足迹，在泥泽中循着前人的足迹行走，就不会掉坑里，代表学习前人经验就没有灾难。",
     //111 100
-    "天山遁（dùn）：天下有山，山中有路，遁是道路的意思。暗喻天下有君主治理，井井有条，代表正确合理、一心一意或者固执（一条道走到黑）。",
+    "天山遁（dùn）：天下有山，山中有路，遁是道路的意思。山中有路可行，代表正确合理、一心一意或者固执（一条道走到黑）。",
     //111 101
     "天火同人：天下有火，可以为用，也可以为灾，同人就是众人同心协力，同甘共苦之意。",
     //111 110
@@ -565,4 +565,494 @@ var DZYiMaStrs = [
   "申", //寅午戌，冲申
   "巳"  //亥卯未，冲巳
 ];
+
+//起卦方式
+var QiGuaFangShiStrs = [
+    "手工摇卦", //0
+    "时间起卦", //1
+    "报数起卦", //2
+    "汉字起卦"  //3
+];
+//
+//根据八字对象、六爻基本对象计算排盘数据，生成完整六爻排盘信息
+function GenFullLiuYaoPaiPan(bzpp, lypp)
+{
+    //////////////////////////////////
+    //先排本卦
+    //计算本卦上卦序号、下卦序号
+    lypp.bgShangGuaIndex = SanYaoToBaGuaIndex(lypp.arrYinYang[3], lypp.arrYinYang[4], lypp.arrYinYang[5]);
+    lypp.bgXiaGuaIndex = SanYaoToBaGuaIndex(lypp.arrYinYang[0], lypp.arrYinYang[1], lypp.arrYinYang[2]);
+    //本卦总序、五行
+    lypp.bgIndex = LiuYaoArrayToGuaIndex( lypp.arrYinYang );
+    lypp.bgWuXing = BaGuaWuXing[ Array64Gua[lypp.bgIndex][1] ]; //先取卦宫，再取卦宫所属五行
+    ///////////////
+    //安置6个地支
+    lypp.bgDiZhi = new Array(6);
+    //上卦，3，4，5
+    lypp.bgDiZhi[3] = NaJiaDiZhi[ lypp.bgShangGuaIndex ][3];
+    lypp.bgDiZhi[4] = NaJiaDiZhi[ lypp.bgShangGuaIndex ][4];
+    lypp.bgDiZhi[5] = NaJiaDiZhi[ lypp.bgShangGuaIndex ][5];
+    //下卦，0，1，2
+    lypp.bgDiZhi[0] = NaJiaDiZhi[ lypp.bgXiaGuaIndex ][0];
+    lypp.bgDiZhi[1] = NaJiaDiZhi[ lypp.bgXiaGuaIndex ][1];
+    lypp.bgDiZhi[2] = NaJiaDiZhi[ lypp.bgXiaGuaIndex ][2];
+    ////////////////////////
+    //安置6个天干
+    lypp.bgTianGan = new Array(6);
+    //上卦，3，4，5
+    lypp.bgTianGan[3] = NaJiaTianGan[ lypp.bgShangGuaIndex ][3];
+    lypp.bgTianGan[4] = NaJiaTianGan[ lypp.bgShangGuaIndex ][4];
+    lypp.bgTianGan[5] = NaJiaTianGan[ lypp.bgShangGuaIndex ][5];
+    //下卦，0，1，2
+    lypp.bgTianGan[0] = NaJiaTianGan[ lypp.bgXiaGuaIndex ][0];
+    lypp.bgTianGan[1] = NaJiaTianGan[ lypp.bgXiaGuaIndex ][1];
+    lypp.bgTianGan[2] = NaJiaTianGan[ lypp.bgXiaGuaIndex ][2];
+    ////////////////
+    //本卦的地支五行、六亲序号
+    lypp.bgDZWX = new Array(6); //木0 火1 土2 金3 水4
+    lypp.bgLiuQin = new Array(6);//兄弟0 子孙1 妻财2 官鬼3 父母4
+    for(var i=0; i<6; i++)
+    {
+        lypp.bgDZWX[i] = DiZhiChaWuXing[ lypp.bgDiZhi[i] ];//地支查五行
+        //计算六亲
+        lypp.bgLiuQin[i] = (lypp.bgDZWX[i] + 5 - lypp.bgWuXing) % 5;//六亲只有五个
+    }
+    ////////////////////
+    //世爻应爻位置，先取卦在卦宫内的序号
+    var bgGongNeiIndex = Array64Gua[lypp.bgIndex][2] ;
+    lypp.bgShiYao = AnShiYao[bgGongNeiIndex];
+    lypp.bgYingYao =  (lypp.bgShiYao + 3) % 6;
+    //记录本卦世爻1、应爻2、普通爻0 的数组
+    lypp.bgShiYingPu = new Array(6);
+    for(var i=0; i<6; i++)//初始化为0
+    {
+        lypp.bgShiYingPu[i] = 0; 
+    }
+    lypp.bgShiYingPu[lypp.bgShiYao] = 1; //标记世爻
+    lypp.bgShiYingPu[lypp.bgYingYao] = 2; //标记应爻
+    //////////////////////////////////
+    //再排之卦（变卦、后卦），根据本卦和动静计算之卦
+    lypp.arrZGYinYang = new Array(6);
+    for(var i=0; i<6; i++)
+    {
+        lypp.arrZGYinYang[i] = (lypp.arrYinYang[i] + lypp.arrDongJing[i])%2;
+    }    
+    //计算之卦的上下序号
+    lypp.zgShangGuaIndex = SanYaoToBaGuaIndex(lypp.arrZGYinYang[3],lypp.arrZGYinYang[4],lypp.arrZGYinYang[5]);
+    lypp.zgXiaGuaIndex = SanYaoToBaGuaIndex(lypp.arrZGYinYang[0],lypp.arrZGYinYang[1],lypp.arrZGYinYang[2]);
+    //之卦的总序，不需要管之卦的五行
+    lypp.zgIndex = LiuYaoArrayToGuaIndex( lypp.arrZGYinYang );
+    //////////////////////
+    //安置之卦六个地支
+    lypp.zgDiZhi = new Array(6);
+    //上卦 345
+    lypp.zgDiZhi[3] = NaJiaDiZhi[lypp.zgShangGuaIndex][3];
+    lypp.zgDiZhi[4] = NaJiaDiZhi[lypp.zgShangGuaIndex][4];
+    lypp.zgDiZhi[5] = NaJiaDiZhi[lypp.zgShangGuaIndex][5];
+    //下卦 012
+    lypp.zgDiZhi[0] = NaJiaDiZhi[lypp.zgXiaGuaIndex][0];
+    lypp.zgDiZhi[1] = NaJiaDiZhi[lypp.zgXiaGuaIndex][1];
+    lypp.zgDiZhi[2] = NaJiaDiZhi[lypp.zgXiaGuaIndex][2];
+    /////////////////////
+    //安置六个天干
+    lypp.zgTianGan = new Array(6);
+    //上卦 345
+    lypp.zgTianGan[3] = NaJiaTianGan[lypp.zgShangGuaIndex][3];
+    lypp.zgTianGan[4] = NaJiaTianGan[lypp.zgShangGuaIndex][4];
+    lypp.zgTianGan[5] = NaJiaTianGan[lypp.zgShangGuaIndex][5];
+    //下卦 012
+    lypp.zgTianGan[0] = NaJiaTianGan[lypp.zgXiaGuaIndex][0];
+    lypp.zgTianGan[1] = NaJiaTianGan[lypp.zgXiaGuaIndex][1];
+    lypp.zgTianGan[2] = NaJiaTianGan[lypp.zgXiaGuaIndex][2];
+    ///////////////////////
+    //之卦的地支五行、六亲序号
+    lypp.zgDZWX = new Array(6); //木0 火1 土2 金3 水4
+    lypp.zgLiuQin = new Array(6);   //兄弟0 子孙1 妻财2 官鬼3 父母4
+    for(var i=0; i<6; i++)
+    {
+        lypp.zgDZWX[i] = DiZhiChaWuXing[ lypp.zgDiZhi[i] ]; //地支查五行
+        //计算六亲
+        lypp.zgLiuQin[i] = (lypp.zgDZWX[i] + 5 - lypp.bgWuXing) % 5;//六亲只有五种
+    }
+    ////////////////////
+    //世爻应爻位置，先取卦在卦宫内的序号
+    var zgGongNeiIndex = Array64Gua[lypp.zgIndex][2] ;
+    lypp.zgShiYao = AnShiYao[ zgGongNeiIndex ];//世爻
+    lypp.zgYingYao =  (lypp.zgShiYao + 3)%6;    //应爻
+    //记录之卦世爻1、应爻2、普通爻0 的数组
+    lypp.zgShiYingPu = new Array(6);
+    for(var i=0; i<6; i++)//初始化为0
+    {
+        lypp.zgShiYingPu[i] = 0; 
+    }
+    lypp.zgShiYingPu[lypp.zgShiYao] = 1; //标记世爻
+    lypp.zgShiYingPu[lypp.zgYingYao] = 2; //标记应爻    
+    
+    /////////////////////////////////////
+    //安置六神、明动暗动
+    //八字日干
+    var nRiGan = bzpp.iRiJZ % 10;
+    var lsStart = RiGanQiLiuShen[nRiGan]; //最下面起始的六神
+    lypp.arrLiuShen = new Array(6);
+    for(var i=0; i<6; i++)
+    {
+        lypp.arrLiuShen[i] = (lsStart+i) % 6;//六神是六个
+    }
+    //明动1、暗动2，不动0
+    lypp.arrMingAnDong = new Array(6);
+    for(var i=0; i<6; i++)
+    {
+        //判断动静爻
+        if( lypp.arrDongJing[i] > 0)
+        {
+            lypp.arrMingAnDong[i] = 1; //明动
+        }
+        else
+        {
+            //静爻，再分暗动和全静
+            if(   (lypp.bgTianGan[i] != lypp.zgTianGan[i])
+                ||(lypp.bgDiZhi[i] != lypp.zgDiZhi[i]) )//前后爻的干支有不同，就是暗动
+            {
+                lypp.arrMingAnDong[i] = 2; //暗动
+            }
+            else
+            {
+                lypp.arrMingAnDong[i] = 0; //不动
+            }
+        }
+    }    
+    ///////////////////////////////////
+    //计算本卦没有的五行，木0 火1 土2 金3 水4
+    var awxCount = new Array(5);
+    for(var k=0; k<5; k++)//初始化为0
+    {
+        awxCount[k] = 0;
+    }
+    //本卦六个爻，看看五行是否上卦
+    for(var i=0; i<6; i++)
+    {
+        awxCount[ lypp.bgDZWX[i] ]++;
+    }//计数为0的五行序号是没上卦的
+    
+    //计算伏神，直接写成字符串数组
+    lypp.FuShenStrs = new Array(6);
+    for(var i=0; i<6; i++)//从下往上排
+    {
+        lypp.FuShenStrs[i] = GetNSpace(5); //初始化为5汉字空格
+    }
+    //本卦的卦宫纯卦序号
+    var bgGuaGongIndex =  Array64Gua[lypp.bgIndex][1] ;
+    //伏神的地支、天干
+    var fsDiZhi = NaJiaDiZhi[bgGuaGongIndex] ;//卦宫纯卦的6个直接全部复制
+    var fsTianGan = NaJiaTianGan[bgGuaGongIndex] ;//纯卦天干
+    //纯卦的六个地支五行
+    var fsDZWX = new Array(6);
+    for(var i=0; i<6; i++)
+    {
+        fsDZWX[i] = DiZhiChaWuXing[ fsDiZhi[i] ]; //这一行的五行
+        //判断有无上卦
+        if( awxCount[ fsDZWX[i] ] < 1 )//没有上卦
+        {
+            //填充伏神字符串
+            lypp.FuShenStrs[i] = LiuQinArray[ (fsDZWX[i]+5 - lypp.bgWuXing) % 5 ]
+                + TianGan[ fsTianGan[i] ]
+                + DiZhi[ fsDiZhi[i] ]
+                + WuXing[ fsDZWX[i] ];
+        }//默认已经填了五个汉字空格，上卦的六亲五行不管
+    } 
+    /////////////////////////////////
+    //动化计算：化进化退，化反吟 化伏吟，判断明动和暗动
+    lypp.arrHuaShenStr = new Array(6);
+    //判断
+    for(var i=0; i<6; i++)
+    {
+        if( lypp.arrMingAnDong[i] < 1 )//全静爻
+        {
+            lypp.arrHuaShenStr[i] = GetNSpace(2);//填充双空格
+        }
+        else//动爻，明动暗动都算
+        {
+            //判断反吟伏吟
+            if( lypp.bgDiZhi[i] === lypp.zgDiZhi[i] )//化伏吟
+            {
+                lypp.arrHuaShenStr[i] = "→伏";
+            }
+            else if( lypp.bgDiZhi[i] === (lypp.zgDiZhi[i]+6)%12 )
+            {
+                //化六冲地支，反吟
+                lypp.arrHuaShenStr[i] = "→反";
+            }
+            else if(lypp.bgDZWX[i] !== lypp.zgDZWX[i]  ) //除去伏吟反吟，如果地支五行不一样，说明没有化进化退
+            {
+                lypp.arrHuaShenStr[i] = "→" + GetNSpace(1);
+            }
+            else//前后五行一样，但不是伏吟、反吟
+            {                
+                //进神判断
+                if( JinShenArray[ lypp.bgDiZhi[i] ] === lypp.zgDiZhi[i] )
+                {
+                    lypp.arrHuaShenStr[i] = "→进" ;
+                }
+                //退神判断
+                else if( TuiShenArray[ lypp.bgDiZhi[i] ] === lypp.zgDiZhi[i] )                 
+                {
+                    lypp.arrHuaShenStr[i] = "→退" ;
+                }
+                else
+                {
+                    lypp.arrHuaShenStr[i] = "→" + GetNSpace(1);//没查到
+                }//end 进神退神
+            }//end 伏反进退
+        }//end 动爻
+    }//end for     
+    
+    //////////////////////////////////
+    //判断全静卦
+    var sum = 0;
+    for(var i=0; i<6; i++)
+    {
+        sum += lypp.arrDongJing[i];
+    }
+    lypp.bQuanJingGua = false; //默认不是全静
+    if( sum < 1 )//没有动爻
+    {
+        lypp.bQuanJingGua = true; //没有动爻是全静
+        //alert("全静！");
+    }    
+    //返回完整的六爻排盘
+    return lypp;
+}
+
+
+//进神判断
+var JinShenArray = [
+    -1, //0子没有
+    4,  //1丑化辰
+    3,  //2寅化卯
+    -1, //3卯没有
+    7,  //4辰化未
+    6,  //5巳化午
+    -1, //6午没有
+    10, //7未化戌
+    9,  //8申化酉
+    -1, //9酉没有
+    1,  //10戌化丑
+    0   //11亥化子
+];
+//子0  丑1  寅2  卯3  辰4  巳5
+//午6  未7  申8  酉9  戌10  亥11
+//退神判断
+var TuiShenArray = [
+    11, //0子退亥
+    10, //1丑退戌
+    -2, //2寅没有
+    2,  //3卯退寅
+    1,  //4辰退丑
+    -2, //5巳没有
+    5,  //6午退巳
+    4,  //7未退辰
+    -2, //8申没有
+    8,  //9酉退申
+    7,  //10戌退未
+    -2  //11亥没有
+];
+
+
+
+//手工爻的数组，少阴0，少阳1，老阴2，老阳3
+//手工爻对应的字符串
+var ShouGongYaoStrs = [
+  "▅▅&emsp;▅▅&emsp;",//少阴
+  "▅▅▅▅▅&emsp;",    //少阳
+  "▅▅&emsp;▅▅×",    //老阴
+  "▅▅▅▅▅〇"   //老阳
+];
+//var SpaceEN2 = "&emsp;";//双英空格
+function GetLiuYaoHTML(bzpp, lypp)
+{
+    //排盘的HTML字符串
+    var strResult =  "<div style=\"line-height: 18pt;margin-left: 55px;margin-right: 55px; font-family: 宋体;\">"; 
+    var strTemp = "";
+    //打印起卦占事、起卦方式、性别、生年
+    strTemp = "所占事情：" + lypp.strZhanShi + "<br>";
+    strResult += strTemp;
+    strTemp = "起卦方式：" +  lypp.strQiGuaFangShi + "，"
+        + "卦主性别：" + GetBoldText( lypp.strGender ) + "，"
+        + "出生年份：" + lypp.strShengNian + "<br>";
+    strResult += strTemp;
+    //公历和农历时间
+    strResult += GetGGTimeStr(bzpp.JDBirth) + "<br>";
+    strResult += GetNNTimeStr(bzpp.JDBirth) + "<br>";
+    //日柱干支，查神煞
+    var riGan = bzpp.iRiJZ % 10;
+    var riZhi = bzpp.iRiJZ % 12;
+    strTemp = "神煞：贵人→" + TGGuiRenStrs[riGan]
+        + "，驿马→" + DZYiMaStrs[riZhi%4]
+        + "，桃花→" + DZTaoHuaStrs[riZhi%4]
+        + "，日禄→" + TGLuStrs[riGan] +  "<br>";
+    strResult += strTemp;    
+    //干支计时
+    strTemp = "干支：" + GetBoldText( GetBlueText( JiaZi[bzpp.iNianJZ] ) ) + "年"
+        + SpaceEN2 + GetBoldText( GetFuchsiaText( JiaZi[bzpp.iYueJZ] ) ) + "月"
+        + SpaceEN2 + GetBoldText( GetFuchsiaText( JiaZi[bzpp.iRiJZ] ) ) + "日"
+        + SpaceEN2 + GetBoldText(  JiaZi[bzpp.iShiJZ] ) + "时 "
+        +  GetBoldText( GetFuchsiaText( GetRiKongWang( bzpp.iRiJZ ) ))
+        + "<br>" ;
+    strResult += strTemp; 
+    strResult += "<br>";
+    ///////////////////////////
+    //排卦名
+    strTemp = GetNSpace(9) 
+        + GetBoldText( GetFuchsiaText(Get64GuaMing( lypp.bgIndex )))//对齐六个阴阳爻
+        + GetNSpace(1) //对齐OX
+        + "（" + Array64Gua[ lypp.bgIndex ][3] + "）"//对齐六亲
+        + GetNSpace(1) + GetNSpace(1) //对齐世应
+        + GetBlackText("之" + GetNSpace(1) ) +  GetNSpace(1) //对齐之化
+        //再加后卦
+        + GetBoldText( GetFuchsiaText(Get64GuaMing( lypp.zgIndex )))//对齐六个阴阳爻
+        + GetNSpace(1) //对齐空格
+        + "（" + Array64Gua[ lypp.zgIndex ][3] + "）"//对齐六亲
+    ;       
+    strResult += strTemp + "<br>";
+    //排卦宫
+    strTemp = "六神" + GetNSpace(2) + "伏"+ GetNSpace(1) + "神" + GetNSpace(2) 
+        + "&ensp;" + BaGua[ Array64Gua[lypp.bgIndex][1] ] + "宫" 
+        + GongNeiBaGuaMingChen[ Array64Gua[lypp.bgIndex][2] ] + "&ensp;" //对齐爻
+        + GetNSpace(1) //对齐OX
+        + GetNSpace(5) //对齐六亲
+        + GetNSpace(1) + GetNSpace(1) //对齐世应
+        + GetBlackText( GetNSpace(2) ) +  GetNSpace(1) //对齐之化
+        //再加后卦
+        + "&ensp;" + BaGua[ Array64Gua[lypp.zgIndex][1] ] + "宫" 
+        + GongNeiBaGuaMingChen[ Array64Gua[lypp.zgIndex][2] ] + "&ensp;" //对齐爻
+    ;   
+    strResult += strTemp + "<br>";
+    
+    //排六行
+    for(var i=5; i>=0; i--)
+    {
+        strTemp = LiuShenArray[ lypp.arrLiuShen[i] ] + GetNSpace(1) //六神
+            + lypp.FuShenStrs[i] + GetNSpace(1)  //伏神
+            + PackMingAnColor( ShouGongYaoStrs[ lypp.arrShouGongYao[i] ], lypp.arrMingAnDong[i] )
+            //六亲干支五行，用世应普配色
+            +  PackShiYingPuColor( (LiuQinArray[ lypp.bgLiuQin[i] ] + TianGan[ lypp.bgTianGan[i] ] 
+                + DiZhi[ lypp.bgDiZhi[i] ] + WuXing[ lypp.bgDZWX[i] ]
+                + GetNSpace(1) + ShiYingPuStrs[ lypp.bgShiYingPu[i] ]) , lypp.bgShiYingPu[i])
+            //化进化退配色，同明暗动爻
+            + PackMingAnColor( lypp.arrHuaShenStr[i], lypp.arrMingAnDong[i] ) + GetNSpace(1)
+            //之卦的阴阳爻
+            + PackMingAnColor( ShouGongYaoStrs[ lypp.arrZGYinYang[i] ], lypp.arrMingAnDong[i] )
+            //六亲干支五行，用世应普配色
+            +  PackShiYingPuColor( (LiuQinArray[ lypp.zgLiuQin[i] ] + TianGan[ lypp.zgTianGan[i] ] 
+                + DiZhi[ lypp.zgDiZhi[i] ] + WuXing[ lypp.zgDZWX[i] ]
+                + GetNSpace(1) + ShiYingPuStrs[ lypp.zgShiYingPu[i] ]) , lypp.zgShiYingPu[i] )
+        ;
+        //追加一行
+        strResult += strTemp + "<br>";
+    }
+
+    //补上末尾的标签
+    strResult += "</div>";
+    
+    //返回
+    return strResult;
+}
+//根据儒略日生成公历时间字符串
+function GetGGTimeStr(curJD)
+{
+    var myDD = JD.DD(curJD);
+    var strTemp = "公历时间：" + String(myDD.Y) + "年" 
+        + String(myDD.M) + "月"
+        + String(myDD.D) + "日"
+        + String(myDD.h) + "时"
+        + String(myDD.m) + "分"
+        + "， " + WeekDays[ GetiDayOfWeek(curJD) ] ;
+    //返回
+    return strTemp;
+}
+//根据儒略日生成农历时间字符串
+function GetNNTimeStr(curJD)
+{
+    var myDD = JD.DD(curJD);//公历的
+    //农历，0点是今天的子时，23点后是明天的子时，要区分
+    var theOB;
+    if(myDD.h >= 23)//农历时间
+    {
+        theOB = GetJDtoNongLiOB(curJD + 1);
+    }
+    else
+    {
+        theOB = GetJDtoNongLiOB(curJD);
+    }
+    var strTemp = "农历时间：" + theOB.Lyear3 + "年 "
+              + theOB.Lleap + theOB.Lmc + "月 "
+              + theOB.Ldc + "日 "
+              + DiZhi[ (Math.floor((myDD.h+1)/2 )) % 12 ] + "时"
+              + " （黄帝" + String( theOB.Lyear0 + 1984 + 2698 + 56 ) + "年）";//黄帝纪年比网上多56年
+    //返回
+    return strTemp;
+}
+
+function GetNSpace(n)
+{
+    var count = Number(n);
+    if(count < 1)
+    {
+        return "";
+    }
+    //构造
+    var strRet = "";
+    for(var i=0; i<count; i++)
+    {
+        strRet += SpaceEN2;
+    }
+    return strRet;
+}
+//红色明动，紫色暗动
+var ColorMingAn = [
+    "black",
+    "red",
+    "#800080"
+];
+//根据不动、明动、暗动，进行爻的配色
+function PackMingAnColor(text, ix)
+{
+    var clr = "black";
+    if( ix>=0 && ix <=2 )
+    {
+        clr = ColorMingAn[ix];
+    }
+    //
+    var strResult =  "<span style=\"color: " + clr + "\">";
+    strResult += text;
+    strResult += "</span>";
+    return strResult;
+}
+//世 应 普的文字
+var ShiYingPuStrs = [
+    "&emsp;",
+    "世",
+    "应"
+];
+//根据世爻、应爻、普通，封装六亲文字
+var ColorShiYingPu = [
+    "black",
+    "#000080",
+    "#4B0082"
+];
+
+
+function PackShiYingPuColor(text, ix)
+{
+    var clr = "black";
+    if( ix>=0 && ix <=2 )
+    {
+        clr = ColorShiYingPu[ix];
+    }
+    //
+    var strResult =  "<span style=\"color: " + clr + "\">";
+    strResult += text;
+    strResult += "</span>";
+    return strResult;
+}
 

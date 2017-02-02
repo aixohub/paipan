@@ -349,8 +349,17 @@ function CalcLiuYaoPanPai()
     
     //根据八字对象、六爻基本对象，生成完整六爻对象
     var lypp = GenFullLiuYaoPaiPan(bzpp, lyBasic);
-    //生成排盘字符串
-    AllText.innerHTML = GetLiuYaoHTML(bzpp, lypp);
+    //生成排盘字符串    
+    if( lypp.bQuanJingGua )
+    {
+        //全静卦
+        AllText.innerHTML = GetLiuYaoHTMLQuanJingGua(bzpp, lypp);
+    }
+    else
+    {
+        //正常本卦和变卦排版
+        AllText.innerHTML = GetLiuYaoHTML(bzpp, lypp);
+    }
     
     //执行自动复制到剪贴板，IE9和Chrome支持，火狐测试不行。
     document.execCommand("selectAll");  //全选

@@ -137,12 +137,12 @@ var RiGanQiLiuShen = [
 注意，勾陈的五行是由日支决定的。
  */
 var LiuShenYingShi = [
-  "青龙起舞：主吉利。",//0
-  "朱雀惜飞：主离别。",//1
-  "勾陈星动：主变化。",//2
-  "腾蛇出洞：主心机。",//3
-  "白虎出山：主凶事不利。",//4
-  "玄武起浪：主争斗。" //5
+  "青龙起舞：主吉利。卜筮歌诀：发动青龙附用通，进财进禄福无空，临仇遇忌都无益，酒色成灾在此中。",//0
+  "朱雀惜飞：主离别。卜筮歌诀：朱雀交重文印旺，煞神相并漫劳功，是非口舌皆因此，动出生身却利公。",//1
+  "勾陈星动：主变化。卜筮歌诀：勾陈发动忧田土，累岁迍邅为忌逢，生用有情方是吉，若然安静不迷蒙。",//2
+  "腾蛇出洞：主心机。卜筮歌诀：螣蛇鬼克忧萦绊，怪梦阴魔暗里攻，持墓落空休道吉，逢冲之日莫逃凶。",//3
+  "白虎出山：主凶事不利。卜筮歌诀：白虎交重丧恶事，官司病患必成凶，持金动克妨人口，遇火生身便不同。",//4
+  "玄武起浪：主争斗。卜筮歌诀：玄武动摇多暗昧，若临官鬼贼交攻，有情生世邪无犯，仇忌临之奸盗凶。" //5
 ];
 
 //////////////////////////////////////////////////////
@@ -394,7 +394,7 @@ var Array64GuaShiYi = [
     //000 110
     "地风升：上地下风，风属木，地风其实是指树木拔地而起，升起之相，代表进步成长。",
     //000 111
-    "地天泰（tài）：上地下天，泰是安定的意思，天地反了为什么还安定？天之道损有余而补不足，代表不平衡中的实际平衡，比如妻管严家庭多能白头偕老。", 
+    "地天泰（tài）：上地下天，泰是安定的意思，天地反了为什么还安定？比如邹忌讽齐王纳谏，老百姓可以随意在街头指责齐王错误来领赏，齐国反而更加强大，代表不平衡中的实际平衡。", 
     ///////////////////////////
     //上震八卦
     //001 000
@@ -406,13 +406,13 @@ var Array64GuaShiYi = [
     //001 011
     "雷泽归妹：上雷下泽，雷属木、泽属金，互相敌视，归妹出自典故“帝乙归妹”，商周两个仇家进行政治联姻，全是假话空话。此卦占事如放空炮，没戏。",
     //001 100
-    "雷山小过：上雷下山，决策者急着要改主意，讳称小过，其实代表事物有大的转变。",
+    "雷山小过：上雷下山，雷在山顶没落地，尚未成灾。小过指尚未形成大错，现在改变事情策略还来得及，可以亡羊补牢。此卦代表事物有大的转变，以避免不利。",
     //001 101
     "雷火丰：上雷下火，丰是更多更加的意思。火上浇油，代表凶事更加紧急。",
     //001 110
     "雷风恒（héng）：上雷下风，恒是持久的意思，雷助风势、风借雷威。代表长期的合作、苟且、奸情、狼狈为奸等。", 
     //001 111
-    "雷天大壮：雷在天上，声势又大又壮，代表气势磅（páng）礴（b?），强硬壮大。", 
+    "雷天大壮：雷在天上，声势又大又壮，代表气势磅（páng）礴（bó），强硬壮大。", 
     //////////////////////////////
     //上坎八卦
     //010 000
@@ -442,7 +442,7 @@ var Array64GuaShiYi = [
     //011 011
     "兑（duì）为泽：上泽下泽，指多个湖泊连成一片，融汇贯通，扩大学识之相。", 
     //011 100
-    "泽山咸（xián）：上泽下山，咸是感应感觉，水泽在山顶，卦主感觉吉利，其实如同做美梦的咸鱼。占得此卦，求事心理吉，事实则多如南柯一梦。", 
+    "泽山咸（xián）：上泽下山，咸鱼一梦。咸是感应感觉，水泽在山顶，卦主感觉吉利，其实是做美梦而已。占得此卦，求事心理吉，事实则多如南柯一梦。", 
     //011 101
     "泽火革（gé）：上泽下火，革是除去的意思，火藏于水泽中，火被除灭，代表处境不利。",
     //011 110
@@ -456,7 +456,7 @@ var Array64GuaShiYi = [
     //100 001
     "山雷颐（yí）：山下有雷，颐是长脸、有面子的意思，雷声响彻山谷，声旺大振。",
     //100 010
-    "山水蒙（mēng）：上山下水，水冲山脚，基础不牢，做事靠蒙，代表经验不足，需要学习基础知识。",
+    "山水蒙（mēng）：上山下水，水冲山脚，基础不牢，做事靠瞎蒙，代表经验不足，需要学习基础知识。",
     //100 011
     "山泽损（sǔn）：上山下泽，把山头立在烂泥上，兵败如山倒，损失之相。",
     //100 100
@@ -506,7 +506,7 @@ var Array64GuaShiYi = [
     ////////////////////////////////
     //上乾八卦
     //111 000
-    "天地否（pǐ）：上天下地，否是坏、不利的意思，为什么天地看着正常反而不利？因为天欺负惯了地，地早晚逆天，代表合理中的严重不合理，比如大男子主义，抽烟喝酒打老婆虐孩子，多半要离婚。",
+    "天地否（pǐ）：上天下地，否是坏、不利的意思，为什么天地看着正常反而不利？因为天欺负惯了地，地早晚逆天，代表合理中的严重不合理，比如贪官污吏欺压百姓惯了，早晚横死街头。",
     //111 001
     "天雷无妄（wàng）：上天下雷，就像被雷劈了，无妄之灾，代表遇到不测之灾。",
     //111 010
@@ -874,7 +874,8 @@ function GetLiuYaoHTML(bzpp, lypp)
     var strResult =  "<div style=\"line-height: 18pt;margin-left: 55px;margin-right: 55px; font-family: 宋体;\">"; 
     var strTemp = "";
     //打印起卦占事、起卦方式、性别、生年
-    strTemp = "所占事情：" + lypp.strZhanShi + "<br>";
+    strTemp = "所占事情：" + lypp.strZhanShi + CheckLiuNianGua(lypp.strZhanShi) + "<br>";
+    
     strResult += strTemp;
     strTemp = "起卦方式：" +  lypp.strQiGuaFangShi + "，"
         + "卦主性别：" + GetBoldText( lypp.strGender ) + "，"
@@ -950,13 +951,100 @@ function GetLiuYaoHTML(bzpp, lypp)
         //追加一行
         strResult += strTemp + "<br>";
     }
-
+    strResult += "<br>";
+    //添加看卦提示信息
+    strResult += GetKanGuaTiShiInfo(bzpp, lypp);
+    strResult += "<br>";
     //补上末尾的标签
-    strResult += "</div>";
+    strResult += "<br></div>";
     
     //返回
     return strResult;
 }
+
+//检查是否为流年卦
+function CheckLiuNianGua( strZhanShi )
+{
+    var year = Number(strZhanShi);
+    var strRet = "";
+    if( (year >= gStartYear) && (year <= gEndYear) )
+    {
+        var njz = GetNianJiaZiShu(year);
+        strRet =  "流年卦 " +  JiaZi[njz]  + WuXing[ DiZhiChaWuXing[njz%12] ]  ;
+        strRet = "（" + GetBoldText( GetFuchsiaText(strRet) ) + "）";
+    };
+    return strRet;
+}
+
+
+//获取看卦的提示信息
+function GetKanGuaTiShiInfo(bzpp, lypp)
+{
+    var strResult = "";
+    var strTemp = "";
+    strResult += "<br>";
+    strResult += "<hr>";
+    //看卦第一步：卦象
+    strTemp = "<b>1、看卦象</b><br>本卦" + Array64GuaShiYi[ lypp.bgIndex ] + "<br>";
+    if( ! lypp.bQuanJingGua )//不是全静卦，有变卦
+    {
+        strTemp += "变卦" + Array64GuaShiYi[ lypp.zgIndex ] +  "<br>"; 
+    }
+    strResult += strTemp;
+    //第二步，看应爻
+    strTemp = "<b>2、看应爻</b><br>本卦应爻和世爻关系：" + Array64Gua[ lypp.bgIndex ][3] + "<br>"
+        + "卜筮歌诀：世应相生则吉，世应相克则凶，世应比合事却中，作事谋为可用。应动他人反变，应空他意难同，世空世动我心慵，只恐自家懒动。"
+        + "<br>";
+    strResult += strTemp;
+    //第三步，看世爻
+    strTemp = "<b>3、看世爻</b><br>本卦" +  LiuQinChiShiStrs[lypp.bgLiuQin[lypp.bgShiYao]] + "<br>" ;
+    strResult += strTemp;
+    //第四步看用神
+     strTemp = "<b>4、看用神和卦时</b>（由解卦人定）<br>" 
+            + "<a href=\"liuyaoinfo.htm#quyongshen\" target=\"new\">点击查看取用神提示 </a><br> "
+            + "<a href=\"liuyaoinfo.htm#quguashi\" target=\"new\">点击查看取卦时提示 </a>（取卦时以定占事的用神旺衰）"
+            + "<br>"  ;
+    strResult += strTemp;
+    //附加步骤，六神动提示
+    strTemp = "<b>5、六神出动提示</b><br>";
+    if( lypp.bQuanJingGua )//全静卦无动
+    {
+        strTemp += "无<br>";
+    }
+    else//存在动爻
+    {
+        for(var i=5; i>=0; i--) //LiuShenYingShi为六神主事数组
+        {
+            if( lypp.arrMingAnDong[i] > 0 )//明动暗动都算
+            {
+                strTemp += LiuShenYingShi[ lypp.arrLiuShen[i] ] + "<br>" ;
+            }
+        }
+    }
+    strResult += strTemp;
+    return strResult;
+}
+
+//六亲持世爻的判断
+var LiuQinChiShiStrs = [
+   //+0，同我
+  "兄弟持世：测买房、获奖、信件等为吉；测买卖、财运、男子婚姻等为凶。<br>\
+        卜筮歌诀：兄弟持世莫求财，官兴须虑祸将来，朱雀并临防口舌，如摇必定损妻财，父母相生身有寿，化官化鬼有奇灾。",
+   //+1，我生
+  "子孙持世：测买卖、出行、烦恼等为吉；测升学、考试、官职、女子婚姻等不吉。<br>\
+        卜筮歌诀：子孙持世事无忧，求名切忌坐当头，避乱许安失可得，官讼从此便了休，有生无克诸般吉，有克无生反见愁。",
+  //+2，我克
+  "妻财持世：测买卖、男子婚姻、财运、失物等为吉；测长辈、父母等则不吉。<br>\
+        卜筮歌诀：财爻持世宜财荣，兄若交重不可逢，更遇子孙明暗动，利身克父丧文风，求官问讼宜财托，动变兄官万事凶。",
+  //+3，克我
+  "官鬼持世：测官位、升迁、调工作、女子婚姻、考试升学为吉；测兄弟安危、自己疾病等不吉。<br>\
+        卜筮歌诀：鬼爻持世事难安，占身不病也遭官，财物时时忧失脱，功名最喜世当权，入墓愁疑无散日，逢冲转祸化为安。",
+  //+4，生我
+  "父母持世：测升学、考试、信件、文书、契约等为吉；测子女疾病、生育等为不吉。<br>\
+        卜筮歌诀：父母持世主身劳，求嗣妾众也难招，官动财旺宜赴试，财摇谋利莫心焦，占身财动无贤妇，有恐区区寿不高。" 
+];
+//
+
 //根据儒略日生成公历时间字符串
 function GetGGTimeStr(curJD)
 {
@@ -1053,6 +1141,83 @@ function PackShiYingPuColor(text, ix)
     var strResult =  "<span style=\"color: " + clr + "\">";
     strResult += text;
     strResult += "</span>";
+    return strResult;
+}
+//补充全静卦的排版，只需要排本卦
+function GetLiuYaoHTMLQuanJingGua(bzpp, lypp)
+{
+    //排盘的HTML字符串
+    var strResult =  "<div style=\"line-height: 18pt;margin-left: 55px;margin-right: 55px; font-family: 宋体;\">"; 
+    var strTemp = "";
+    //打印起卦占事、起卦方式、性别、生年
+    strTemp = "所占事情：" + lypp.strZhanShi + CheckLiuNianGua(lypp.strZhanShi) + "<br>";
+    
+    strResult += strTemp;
+    strTemp = "起卦方式：" +  lypp.strQiGuaFangShi + "，"
+        + "卦主性别：" + GetBoldText( lypp.strGender ) + "，"
+        + "出生年份：" + lypp.strShengNian + "<br>";
+    strResult += strTemp;
+    //公历和农历时间
+    strResult += GetGGTimeStr(bzpp.JDBirth) + "<br>";
+    strResult += GetNNTimeStr(bzpp.JDBirth) + "<br>";
+    //日柱干支，查神煞
+    var riGan = bzpp.iRiJZ % 10;
+    var riZhi = bzpp.iRiJZ % 12;
+    strTemp = "神煞：贵人→" + TGGuiRenStrs[riGan]
+        + "，驿马→" + DZYiMaStrs[riZhi%4]
+        + "，桃花→" + DZTaoHuaStrs[riZhi%4]
+        + "，日禄→" + TGLuStrs[riGan] +  "<br>";
+    strResult += strTemp;    
+    //干支计时
+    strTemp = "干支：" + GetBoldText( GetBlueText( JiaZi[bzpp.iNianJZ] ) ) + "年"
+        + SpaceEN2 + GetBoldText( GetFuchsiaText( JiaZi[bzpp.iYueJZ] ) ) + "月"
+        + SpaceEN2 + GetBoldText( GetFuchsiaText( JiaZi[bzpp.iRiJZ] ) ) + "日"
+        + SpaceEN2 + GetBoldText(  JiaZi[bzpp.iShiJZ] ) + "时 "
+        +  GetBoldText( GetFuchsiaText( GetRiKongWang( bzpp.iRiJZ ) ))
+        + "<br>" ;
+    strResult += strTemp; 
+    strResult += "<br>";
+    ///////////////////////////
+    //排卦名
+    strTemp = GetNSpace(9) 
+        + GetBoldText( GetFuchsiaText(Get64GuaMing( lypp.bgIndex )))//对齐六个阴阳爻
+        + GetNSpace(1) //对齐OX
+        + "（" + Array64Gua[ lypp.bgIndex ][3] + "）"//对齐六亲
+        + GetNSpace(1) + GetNSpace(1) //对齐世应
+    ;
+    strResult += strTemp + "<br>";
+    //排卦宫
+    strTemp = "六神" + GetNSpace(2) + "伏"+ GetNSpace(1) + "神" + GetNSpace(2) 
+        + "&ensp;" + BaGua[ Array64Gua[lypp.bgIndex][1] ] + "宫" 
+        + GongNeiBaGuaMingChen[ Array64Gua[lypp.bgIndex][2] ] + "&ensp;" //对齐爻
+        + GetNSpace(1) //对齐OX
+        + GetNSpace(5) //对齐六亲
+        + GetNSpace(1) + GetNSpace(1) //对齐世应
+    ;   
+    strResult += strTemp + "<br>";
+    
+    //排六行
+    for(var i=5; i>=0; i--)
+    {
+        strTemp = LiuShenArray[ lypp.arrLiuShen[i] ] + GetNSpace(1) //六神
+            + lypp.FuShenStrs[i] + GetNSpace(1)  //伏神
+            + PackMingAnColor( ShouGongYaoStrs[ lypp.arrShouGongYao[i] ], lypp.arrMingAnDong[i] )
+            //六亲干支五行，用世应普配色
+            +  PackShiYingPuColor( (LiuQinArray[ lypp.bgLiuQin[i] ] + TianGan[ lypp.bgTianGan[i] ] 
+                + DiZhi[ lypp.bgDiZhi[i] ] + WuXing[ lypp.bgDZWX[i] ]
+                + GetNSpace(1) + ShiYingPuStrs[ lypp.bgShiYingPu[i] ]) , lypp.bgShiYingPu[i])
+        ;
+        //追加一行
+        strResult += strTemp + "<br>";
+    }
+    strResult += "<br>";
+    //添加看卦提示信息
+    strResult += GetKanGuaTiShiInfo(bzpp, lypp);
+    strResult += "<br>";
+    //补上末尾的标签
+    strResult += "<br></div>";
+    
+    //返回
     return strResult;
 }
 

@@ -354,6 +354,7 @@ function CalcLiuYaoPanPai()
     {
         //»´æ≤ÿ‘
         AllText.innerHTML = GetLiuYaoHTMLQuanJingGua(bzpp, lypp);
+        //AllText.innerHTML = Get64GuaHTML();//64ÿ‘“ª¿¿
     }
     else
     {

@@ -357,25 +357,6 @@ function Get64GuaMing(ix)
     return str;    
 }
 
-//测试64卦
-function Test64Gua()
-{
-    var strRet = "";
-    var strTemp = "";
-    //所有卦的卦宫、世爻位置、卦名、应爻世爻关系
-    for(var i=0; i<64; i++)
-    {
-        strTemp = BaGua[ Array64Gua[i][1] ] + "宫" + GongNeiBaGuaMingChen[ Array64Gua[i][2] ]
-            + "：" + Get64GuaMing(i) + "(" + Array64Gua[i][3] + ")" ;
-        strRet += strTemp + "<br>";
-    }
-    return strRet;
-}
-
-function Test64GuaYi()
-{
-    return Array64GuaShiYi[0];
-}
 //64卦释义，加拼音、注解
 var Array64GuaShiYi = [
     //上坤八卦
@@ -906,13 +887,13 @@ function GetLiuYaoHTML(bzpp, lypp)
     strTemp = GetNSpace(9) 
         + GetBoldText( GetFuchsiaText(Get64GuaMing( lypp.bgIndex )))//对齐六个阴阳爻
         + GetNSpace(1) //对齐OX
-        + "（" + Array64Gua[ lypp.bgIndex ][3] + "）"//对齐六亲
+        + "（" + Array64Gua[ lypp.bgIndex ][3] + "）" //对齐六亲
         + GetNSpace(1) + GetNSpace(1) //对齐世应
         + GetBlackText("之" + GetNSpace(1) ) +  GetNSpace(1) //对齐之化
         //再加后卦
         + GetBoldText( GetFuchsiaText(Get64GuaMing( lypp.zgIndex )))//对齐六个阴阳爻
         + GetNSpace(1) //对齐空格
-        + "（" + Array64Gua[ lypp.zgIndex ][3] + "）"//对齐六亲
+        + "（" + Array64Gua[ lypp.zgIndex ][3] + "）" //对齐六亲
     ;       
     strResult += strTemp + "<br>";
     //排卦宫
@@ -920,13 +901,15 @@ function GetLiuYaoHTML(bzpp, lypp)
         + "&ensp;" + BaGua[ Array64Gua[lypp.bgIndex][1] ] + "宫" 
         + GongNeiBaGuaMingChen[ Array64Gua[lypp.bgIndex][2] ] + "&ensp;" //对齐爻
         + GetNSpace(1) //对齐OX
-        + GetNSpace(5) //对齐六亲
+        + GetNSpace(5)  //对齐六亲
         + GetNSpace(1) + GetNSpace(1) //对齐世应
         + GetBlackText( GetNSpace(2) ) +  GetNSpace(1) //对齐之化
         //再加后卦
         + "&ensp;" + BaGua[ Array64Gua[lypp.zgIndex][1] ] + "宫" 
         + GongNeiBaGuaMingChen[ Array64Gua[lypp.zgIndex][2] ] + "&ensp;" //对齐爻
-    ;   
+        + GetNSpace(1) //对齐OX
+        + GetNSpace(5) //对齐后卦六亲
+    ; 
     strResult += strTemp + "<br>";
     
     //排六行
@@ -1221,3 +1204,151 @@ function GetLiuYaoHTMLQuanJingGua(bzpp, lypp)
     return strResult;
 }
 
+///////////////////////////////////////////////
+//加几个测试函数
+//64卦一览，按照卦宫排序
+function Get64GuaHTML()
+{
+    var strRet = "";
+    var strTemp = "";
+    //纳甲天干、地支、五行、应世普
+    var curTianGan = new Array(6);
+    var curDiZhi = new Array(6);
+    var curDZWX = new Array(6);
+    var curLiuQin = new Array(6);
+    var curShiYingPu = new Array(6);
+    //
+    for(var k=1; k<=8; k++)//数字查八卦 乾一兑二离三震四巽五坎六艮七坤八
+    {
+        var gix = ShuZiChaBaGua[k]; //卦宫编号
+        //卦宫五行，为我
+        var gWX = BaGuaWuXing[gix];
+        //依次查询宫内八个卦
+        for(var nix=0; nix<8; nix++)
+        {
+            //根据卦宫序号、宫内序号查询64卦总卦序
+            var ixAll = Find64IndexByGixAndNix(gix, nix);
+            //根据总序号转换为阴阳数组
+            var yy = Change64IndexToArray(ixAll);
+            //上卦编号
+            var shangGua = SanYaoToBaGuaIndex(yy[3], yy[4], yy[5]);
+            //下卦编号
+            var xiaGua = SanYaoToBaGuaIndex(yy[0], yy[1], yy[2]);
+            //纳甲天干，上卦
+            curTianGan[3] = NaJiaTianGan[shangGua][3];
+            curTianGan[4] = NaJiaTianGan[shangGua][4];
+            curTianGan[5] = NaJiaTianGan[shangGua][5];
+            //天干下卦
+            curTianGan[0] = NaJiaTianGan[xiaGua][0];
+            curTianGan[1] = NaJiaTianGan[xiaGua][1];
+            curTianGan[2] = NaJiaTianGan[xiaGua][2];
+            //纳甲地支，上卦
+            curDiZhi[3] = NaJiaDiZhi[shangGua][3];
+            curDiZhi[4] = NaJiaDiZhi[shangGua][4];
+            curDiZhi[5] = NaJiaDiZhi[shangGua][5];
+            //地支下卦
+            curDiZhi[0] = NaJiaDiZhi[xiaGua][0];
+            curDiZhi[1] = NaJiaDiZhi[xiaGua][1];
+            curDiZhi[2] = NaJiaDiZhi[xiaGua][2];
+            //世爻序号，应爻序号
+            var shiYao = AnShiYao[nix];
+            var yingYao = (shiYao+3)%6;
+            //循环计算地支五行、六亲、世应普
+            for(var j=0; j<6; j++)
+            {
+                curDZWX[j] = DiZhiChaWuXing[ curDiZhi[j] ]; //地支查五行
+                curLiuQin[j] = (curDZWX[j]+5 - gWX) % 5;    //六亲只有五行
+                curShiYingPu[j] = 0;//默认设零，等会填充世爻、应爻
+            }
+            //填充世爻位置填1，应爻位置填2
+            curShiYingPu[shiYao] = 1;
+            curShiYingPu[yingYao] = 2;
+            
+            //先生成卦宫的一行字符串
+            strTemp = GetBoldText(GetFuchsiaText( Get64GuaMing(ixAll) ));
+            strRet += strTemp + "<br>" ;
+            //卦名一行的字符串
+            strTemp =  "&ensp;" + BaGua[gix] + "宫" + GongNeiBaGuaMingChen[nix] + "&ensp;"//对齐爻
+                + GetNSpace(1) + "（" + Array64Gua[ixAll][3] +"）"  //对齐六亲干支五行
+                + GetNSpace(2); //对齐世应普
+            strRet += strTemp + "<br>" ;
+            //构造字符串，从上到下，5到0
+            for(var i=5; i>=0; i--)
+            {
+                strTemp = PackYinYangColor( ShouGongYaoStrs[ yy[i] ] , yy[i]) //阴阳爻
+                    + PackShiYingPuColor(
+                    LiuQinArray[ curLiuQin[i] ] + TianGan[ curTianGan[i] ] + DiZhi[ curDiZhi[i] ]
+                    + WuXing[ curDZWX[i] ] + GetNSpace(1) + ShiYingPuStrs[ curShiYingPu[i] ],
+                      curShiYingPu[i]  ) ;
+                    strRet += strTemp + "<br>" ;
+            }           
+           
+           //补上该卦的卦象
+            strTemp = Array64GuaShiYi[ixAll];
+            strRet += strTemp + "<br><br>" ;
+        }
+        //加入分隔符和换行
+        strRet += "<br><hr><br>";        
+    }
+    //补上六冲卦说明和六合卦说明
+    strTemp = "六冲卦统计10个：八宫纯卦、天雷无妄、雷天大壮。<br>" 
+        + "六合卦统计8个：天地否、地天泰，泽水困、水泽节，火山旅、山火贲，雷地豫、地雷复。"
+    strRet += strTemp + "<br><br>" ;
+    return strRet;
+}
+
+//根据卦宫编号gix、宫内序号nix查找对应的数组序号
+function Find64IndexByGixAndNix(gix, nix)
+{
+    var ixAll = 0;//如果查不到，默认返回0
+    //遍历数组查找 Array64Gua，0列是卦名，1列是宫编号，2列是宫内序号
+    for(var i=0; i<64; i++)
+    {
+        if( (Array64Gua[i][1] != gix) || (Array64Gua[i][2] != nix) )
+        {
+            continue;
+        }
+        else//两个都相等，找到了
+        {
+            ixAll = i;
+            break;
+        }
+    }    
+    //返回
+    return ixAll;    
+}
+
+//根据64卦总序号，拆解为阴阳爻的数组，从下到上装，yy0 到 yy5
+function Change64IndexToArray(ix)
+{
+    //数组6个元素，阴阳爻，只有0和1
+    var yy = new Array(6);
+    var vTemp = Number(ix);//临时存数
+    //循环提取末尾的二进制比特
+    for(var i=0; i<6; i++)
+    {
+        yy[i] = vTemp % 2;
+        vTemp = Math.floor( vTemp/2 );
+    }
+    return yy;//返回阴阳数组
+}
+
+//蓝色阴，红色阳
+var ColorYinYang = [
+    "#1E90FF",
+    "red"
+];
+//进行阴阳爻的配色
+function PackYinYangColor(text, ix)
+{
+    var clr = "#1E90FF";
+    if( ix>=0 && ix <=1 )
+    {
+        clr = ColorYinYang[ix];
+    }
+    //
+    var strResult =  "<span style=\"color: " + clr + "\">";
+    strResult += text;
+    strResult += "</span>";
+    return strResult;
+}

@@ -346,7 +346,7 @@ function CalcGuiCangPanPai()
     strResult += strTemp;
     strResult += "<br>";
     //天时五行
-    var nZhanShiNian = Number(strZhanShi);      //用于判断是否在占年卦
+    var nZhanShiNian = parseInt(strZhanShi);      //用于判断是否在占年卦
     var strTempWX = "";
     if( (nZhanShiNian >=  gStartYear) && (nZhanShiNian <= gEndYear) )
     {

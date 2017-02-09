@@ -858,7 +858,7 @@ function GetLiuYaoHTML(bzpp, lypp)
     strTemp = "所占事情：" + lypp.strZhanShi + CheckLiuNianGua(lypp.strZhanShi) + "<br>";
     
     strResult += strTemp;
-    strTemp = "起卦方式：" +  lypp.strQiGuaFangShi + "，"
+    strTemp = "起卦方式：" +  lypp.strQiGuaFangShi + "<br>"
         + "卦主性别：" + GetBoldText( lypp.strGender ) + "，"
         + "出生年份：" + lypp.strShengNian + "<br>";
     strResult += strTemp;
@@ -948,7 +948,7 @@ function GetLiuYaoHTML(bzpp, lypp)
 //检查是否为流年卦
 function CheckLiuNianGua( strZhanShi )
 {
-    var year = Number(strZhanShi);
+    var year = parseInt(strZhanShi);
     var strRet = "";
     if( (year >= gStartYear) && (year <= gEndYear) )
     {
@@ -1136,7 +1136,7 @@ function GetLiuYaoHTMLQuanJingGua(bzpp, lypp)
     strTemp = "所占事情：" + lypp.strZhanShi + CheckLiuNianGua(lypp.strZhanShi) + "<br>";
     
     strResult += strTemp;
-    strTemp = "起卦方式：" +  lypp.strQiGuaFangShi + "，"
+    strTemp = "起卦方式：" +  lypp.strQiGuaFangShi + "<br>"
         + "卦主性别：" + GetBoldText( lypp.strGender ) + "，"
         + "出生年份：" + lypp.strShengNian + "<br>";
     strResult += strTemp;

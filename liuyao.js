@@ -345,7 +345,7 @@ function CalcLiuYaoPanPai()
     lyBasic.strGender = document.getElementById("sGender").value;
     lyBasic.strShengNian = sShengNian.options[sShengNian.selectedIndex].text;
     //起卦方式
-    lyBasic.strQiGuaFangShi = QiGuaFangShiStrs[0];//手工摇卦
+    lyBasic.strQiGuaFangShi = "手工钱币摇卦";//手工摇卦
     
     //根据八字对象、六爻基本对象，生成完整六爻对象
     var lypp = GenFullLiuYaoPaiPan(bzpp, lyBasic);

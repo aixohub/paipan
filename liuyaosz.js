@@ -497,8 +497,8 @@ function GetNNTimeBZPP()
         lyBasic.arrShouGongYao[i] = lyBasic.arrYinYang[i] + 2*lyBasic.arrDongJing[i];
     }
     //设置摇卦方式字符串
-    lyBasic.strQiGuaFangShi = "数字：" + strNumber 
-        + " ，上卦数：" + String( nShangSL )
+    lyBasic.strQiGuaFangShi = "数字：<b>" + strNumber 
+        + "</b>，上卦数：" + String( nShangSL )
         + "，下卦数：" + String( nXiaSL )
         + "，总数：" + String( nZongSL );
     if(nShiChen >= 0)//动爻加时辰数

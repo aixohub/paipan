@@ -497,7 +497,7 @@ function GetNNTimeBZPP()
         + "</b>" + BiHuaArrayToStr(arrBiHua) + "<br>"
         + "上卦数：" + String( nShangSL )
         + "，下卦数：" + String( nXiaSL )
-        + "，总数：" + String( nZongSL );
+        + "，总数理：" + String( nZongSL );
     if(nShiChen >= 0)//动爻加时辰数
     {
         lyBasic.strQiGuaFangShi += "，动爻加时辰数：" + String( nShiChen );

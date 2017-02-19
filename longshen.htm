@@ -30,32 +30,32 @@ and open the template in the editor.
         
         <!-- 排盘页面整个是一张表格 -->
         <center>      
-            <table width="94%" style="min-width: 500px;"> 
+            <table width="94%" border="0px" style="min-width: 500px;"> 
             <tr><!-- 头三张牌 -->
-                <td align="center" colspan="1"><img src="longshen/back.png" alt="第一张" id="pic0" width="138" /><br>
-                    第一张：
+                <td align="center" colspan="1"><img src="longshen/back.png" alt="第一张" id="pic0" width="138" height="220" /><br>
+                    第一张：<select id="sLSJ0" onchange="OnCardSelectionChange(this, 0);" ><option value=0> 太一 </option></select>
                 </td>
-                <td align="center"><img src="longshen/back.png" alt="第二张" id="pic1" width="138" /><br>
-                    第二张：
+                <td align="center"><img src="longshen/back.png" alt="第二张" id="pic1" width="138" height="220" /><br>
+                    第二张：<select id="sLSJ1" onchange="OnCardSelectionChange(this, 1);" ><option value=0> 太一 </option></select>
                 </td>
-                <td align="center"><img src="longshen/back.png" alt="第三张" id="pic2" width="138" /><br>
-                    第三张：                    
+                <td align="center"><img src="longshen/back.png" alt="第三张" id="pic2" width="138" height="220" /><br>
+                    第三张：<select id="sLSJ2" onchange="OnCardSelectionChange(this, 2);" ><option value=0> 太一 </option></select>
                 </td>
             </tr>
             <tr><!-- 中间三张牌 -->
-                <td align="center"  colspan="1"><img src="longshen/back.png" alt="第四张" id="pic3" width="138" /><br>
-                    第四张：         
+                <td align="center"  colspan="1"><img src="longshen/back.png" alt="第四张" id="pic3" width="138" height="220" /><br>
+                    第四张：<select id="sLSJ3" onchange="OnCardSelectionChange(this, 3);" ><option value=0> 太一 </option></select>
                 </td>
-                <td align="center"><img src="longshen/back.png" alt="第五张" id="pic4" width="138" /><br>
-                    第五张：
+                <td align="center"><img src="longshen/back.png" alt="第五张" id="pic4" width="138" height="220" /><br>
+                    第五张：<select id="sLSJ4" onchange="OnCardSelectionChange(this, 4);" ><option value=0> 太一 </option></select>
                 </td>
-                <td align="center"><img src="longshen/back.png" alt="第六张" id="pic5" width="138" /><br>
-                    第六张：
+                <td align="center"><img src="longshen/back.png" alt="第六张" id="pic5" width="138" height="220" /><br>
+                    第六张：<select id="sLSJ5" onchange="OnCardSelectionChange(this, 5);" ><option value=0> 太一 </option></select>
                 </td>
             </tr>
             <tr><!-- 最后一张牌 -->
-                 <td align="center" colspan="3"><img src="longshen/06.png" alt="第七张" id="pic6" width="138" /><br>
-                    第七张：
+                 <td align="center" colspan="3"><img src="longshen/back.png" alt="第七张" id="pic6" width="138" height="220" /><br>
+                    第七张：<select id="sLSJ6" onchange="OnCardSelectionChange(this, 6);" ><option value=0> 太一 </option></select>
                  </td>
             </tr>
             <tr> <!-- 排盘按钮和说明 -->
@@ -218,12 +218,14 @@ and open the template in the editor.
             经历人生大起大落之后，建文帝苦思天地万物演化之理，创立龙神诀，用于预测事情的发展演化过程。
             建文帝认为鸟类比人类纯洁，所以养鸟雀抽取龙神诀的纸牌，预测事情准确率更高。
         </li>
-        <li>建议在最新的 Chrome、Firefox、Safari 或 IE9 以上浏览器访问本页面进行排盘。</li>
+        <li><span style="color: blue; ">手机访问请使用UC浏览器、搜狗浏览器、绿茶浏览器或最新的Chrome浏览器访问本页面排盘，这几款浏览器默认使用等宽字体适合显示排盘。
+            </span><br>
+            电脑访问建议在最新的 Chrome、Firefox、Safari 或 IE9 以上浏览器访问本页面进行排盘。</li>
         </ul>
         </div>
         <br>
         
-        </div><!--//上面是排盘说明-->
+        </div><!--//上面是排盘说明-->       
         
         </td><!--//最后一行表格-->
             </tr>
@@ -242,6 +244,9 @@ and open the template in the editor.
            
             //填充当前时间
             FillCurTime();   
+            
+            //初始化卡牌
+            InitSels();
             
         </script><!--加载脚本-->
     </body>

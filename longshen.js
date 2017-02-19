@@ -1,3 +1,341 @@
+//龙神诀不需要时间，这里纯粹是计时用的
+//程序理论适用时间段 1583 年 到 3199 年，即格里高利历后一年到3200前一年，3200年是否为闰年待定。
+//全局变量，把起始时间和结束时间改一下就可以更换排盘的年份范围，这里为最近的240年时间段。
+var gStartYear = 1924;
+var gEndYear = 2164;
+
+//公历控件
+var sGGYear = document.getElementById("sGGYear");
+var sGGMonth = document.getElementById("sGGMonth");
+var sGGDay = document.getElementById("sGGDay");
+var sGGHour = document.getElementById("sGGHour");
+var sGGMinute = document.getElementById("sGGMinute");
+
+//公历时间动态更新
+//function addOp(sel,value,text)  //给select对象加入option
+
+//初始化用2000年12月12日
+function InitGGYears()    //初始化时一次性调用
+{
+    //清空旧的选项
+    sGGYear.length = 0; 
+    for(var i=gStartYear; i<=gEndYear; i++)
+    {
+        addOp(sGGYear, i, String(i) );
+    }
+    //默认选择2000年
+    sGGYear.selectedIndex = 2000 - gStartYear;
+}
+//初始是2000年12月份
+function InitGGDays() //初始化时一次性调用
+{
+    //清空旧的一个选项
+    sGGDay.length = 0;
+    //添加，2000年12月
+    var nCount = 31;
+    for(var i=1; i<=nCount; i++)
+    {
+        addOp(sGGDay, i, String(i) );
+    }
+    sGGDay.selectedIndex = 12 - 1 ;//12月12号
+}
+
+//公历平年每月天数
+var gGLDaysInMonth = new Array
+   (31, 28, 31, 30,
+    31, 30, 31, 31,
+    30, 31, 30, 31);
+//根据公历年份、月份获知该月的天数 
+function GetGLDaysCountByYearAndMonth(year, month)
+{
+    if(month != 2)
+    {
+        //不是2月，不管闰年
+        return gGLDaysInMonth[month - 1];        
+    };
+    //下面是2月，判断是否闰月
+    if( IsGLRunNian(year) )
+    {
+        return 29;
+    }
+    else
+    {
+        return 28;
+    }
+}//
+//判断公历闰年，格里高利历
+function IsGLRunNian(year)
+{
+    if( (year % 4) != 0 )
+    {
+        //非闰年
+        return false;
+    };
+    //被4整除的
+    if( (year % 100) == 0 )//被100整除
+    {
+        if( (year%400) == 0 )//被400整除
+        {
+            return true;
+        }
+        else//不被400整除
+        {
+            return false;
+        }
+    }
+    else//不被100整除，被4整除
+    {
+        return true;
+    }
+}
+
+//根据年份变化，考虑是否更新日期
+function OnGGYearChanged()
+{
+    //年份变化只影响2月
+    var curYear = sGGYear.value;
+    var curMonth = sGGMonth.value;
+    if(curMonth != 2)
+    {
+        return; //不是2月
+    }
+    //是2月
+    var oldDaysCount = sGGDay.length;
+    var newDaysCount = GetGLDaysCountByYearAndMonth(curYear, curMonth);
+    if( oldDaysCount == newDaysCount )
+    {
+        //旧的天数和新的天数没变，不需要改动
+        return;
+    }
+    //天数有变化
+    if( oldDaysCount > newDaysCount )//旧的是29天，新的是28天
+    {
+        sGGDay.remove(29 - 1);    //移除末尾的29号
+    }
+    else//旧的28天，新的29天
+    {        
+        addOp(sGGDay, 29, "29" );//数字29是value， "29" 是text
+    }
+}
+//根据月份变化，考虑是否更新日期
+function OnGGMonthChanged()
+{
+    var curYear = sGGYear.value;
+    var curMonth = sGGMonth.value;
+    //根据年月设置天数
+    //旧的天数，全部移除掉
+    var oldCount = sGGDay.length;
+    var newCount =  GetGLDaysCountByYearAndMonth(curYear, curMonth);
+    //如果天数一样不用变化
+    if( oldCount == newCount )
+    {
+        return;
+    }
+    //新旧天数不一样，多退少补
+    if( oldCount > newCount )
+    {
+        //多了的删掉
+        for(var i=oldCount; i>newCount; i--)
+        {
+            sGGDay.remove( i-1 );
+        }
+    }
+    else
+    {
+        //少了补齐
+        for(var i=oldCount+1; i<=newCount; i++)
+        {
+            addOp(sGGDay, i, String(i) );
+        }
+    }
+}
+//////////////////////
+//出生年份
+var sShengNian = document.getElementById("sShengNian");
+function InitChuShengNianFen()
+{
+    //清空旧的选项
+    sShengNian.length = 0; 
+    for(var i=gStartYear; i<=gEndYear; i++)
+    {
+        addOp(sShengNian, i, String(i) + JiaZi[ GetNianJiaZiShu(i) ] );
+    }
+    //默认选择1990年
+    sShengNian.selectedIndex = 1990 - gStartYear;
+}
+///////////////////////
+ function FillCurTime() //自动填充当前时间，公历的更新。
+ {
+    var curTime = new Date();
+    var year = curTime.getFullYear();
+    var month = curTime.getMonth(); //JS月份是0到11
+    var day = curTime.getDate();    //getDate是日子，getDay是星期几
+    var hour = curTime.getHours();
+    var minute = curTime.getMinutes();
+    //设置控件
+    sGGYear.selectedIndex = year - gStartYear;
+    //年份变化
+    OnGGYearChanged();    
+    sGGMonth.selectedIndex = month;
+    //月份变化
+    OnGGMonthChanged();
+    //设置日子和小时
+    sGGDay.selectedIndex = day - 1;
+    sGGHour.selectedIndex = hour;
+    sGGMinute.selectedIndex = minute;
+ }
+ ////////////////////////////////////////
+ //填充7个选择框的内容
+ function InitSels()
+ {
+     for(var i=0; i<7; i++)
+     {
+         var curID = "sLSJ" + String(i);
+         var curSel = document.getElementById(curID);
+         curSel.length = 0; //清空选择框
+         //填充49个
+         for(var j=0; j<49; j++)
+         {
+             addOp(curSel, j, Array49CardsNames[j]);
+         }
+         curSel.selectedIndex = -1; //不选中任何卡牌
+     }
+ }
+ 
+ //卡牌变化时，图片跟着变
+ function OnCardSelectionChange(objSel, nPic)
+ {
+     var ix = objSel.selectedIndex; //选中的序号
+     if(ix<0 || ix>48) //合法序号0到48
+     {
+         return;    //非法的不处理
+     }
+     //获取图片对象
+     var objPic = document.getElementById( "pic" + String(nPic) );
+     //生成图片文件名
+     var strPicSrc = "";
+     if( ix < 10 )
+     {
+         strPicSrc = "longshen/0" + String(ix) + ".png" ;//凑两位数
+     }
+     else
+     {
+         strPicSrc = "longshen/" + String(ix) + ".png" ;
+     }
+     //设置图片源文件
+     objPic.src = strPicSrc;
+ }
+ 
+/////////////////////////////////////////////////////////////////
+//整个排盘文本
+var AllText = document.getElementById("AllText");
+//排盘
+function CalcLongShenPanPai()
+{
+    //保存七个决的序号
+    var arrJue = new Array(7);
+    //取出决序号，并检查是否重复
+    for(var i=0; i<7; i++)
+    {
+        var curID = "sLSJ" + String(i);
+        arrJue[i] =  document.getElementById(curID).selectedIndex;
+        if( arrJue[i] < 0 || arrJue[i] > 48 ) //合法范围0到48，共49张牌
+        {
+            alert("请选择正确的决名，并且七个不能重复，要按抽取顺序填！");
+            return;
+        };
+        //检查重复
+        if( CheckDuplicate(arrJue, i) ) //有重复
+        {
+            alert( "第"+ String(i+1) + "个纸牌决名与前面的重复，不能重复抽一张牌！" );
+            return;
+        }
+    }
+    //排盘文本
+    AllText.innerHTML = GetLongShenPanPaiHTML(arrJue);
+    //设置7个选择框只读
+    for(var i=0; i<7; i++)
+    {
+        var curID = "sLSJ" + String(i);
+        var curSel = document.getElementById(curID);
+        curSel.disabled = true;
+    }
+    
+    //执行自动复制到剪贴板，IE9和Chrome支持，火狐测试不行。
+    document.execCommand("selectAll");  //全选
+    document.execCommand("copy");       //复制
+    document.execCommand("unselect");   //不选中 
+}
+//生成时间字符串
+function GetGGTimeStr()
+{
+    var strRet = "起决时间：公历";
+    strRet += String( sGGYear.value ) + "年"
+        + String( sGGMonth.value ) + "月"
+        + String( sGGDay.value ) + "日"
+        + String( sGGHour.value ) + "时"
+        + String( sGGMinute.value ) + "分";
+    //返回
+    return strRet;
+}
+
+//每次读取一个决名，判断与前面的是否重复
+//如果不重复，返回  false，重复返回 true
+function CheckDuplicate(arrJue, ix)
+{
+    var count = arrJue.length;
+    if( ix<0  || ix>=count )
+    {
+        return false;    //当作没重复
+    }
+    //检查 ix 序号与前面的是否重复
+    for(var k=0; k<ix; k++)
+    {
+        if( arrJue[k] != arrJue[ix] )
+        {
+            //没重复，检查下一个
+            continue;
+        }
+        else //变量相等，代表决名一样
+        {
+            return true; //检查到重复
+        }
+    }
+    //没查到重复
+    return false;
+}
+
+//根据不重复的决名生成排盘字符串
+function GetLongShenPanPaiHTML(arrJue)//决有七个
+{
+    //结果字符串
+    var strRet = "<br><div align=\"left\" style=\"line-height: 18pt; font-family: 宋体;\">"; 
+    var strTemp = "";
+    
+    //占事
+    strTemp = document.getElementById("tZhanShi").value;
+    strRet += "所占事情：" + strTemp + "<br>";
+    //起决方式
+    strRet += "起决方式：手工抽取纸牌决名<br>";
+    //卦主性别、生年
+    strTemp = "卦主性别：" + document.getElementById("sGender").value
+        + "， 生年：" + sShengNian.options[sShengNian.selectedIndex].text;
+    strRet += strTemp + "<br>";  
+    //时间
+    strRet += GetGGTimeStr() + "<br>";
+    //开始放决名和描述
+    strRet += "龙神诀顺序和描述：<br>";
+    for(var i=0; i<7; i++)
+    {
+        strTemp = String(i+1) + "、" + Array49CardsAcient[ arrJue[i] ] + "<br>";
+        strRet += strTemp;
+    }
+    strRet += "<br>";
+    //返回
+    return strRet;
+}
+
+/////////////////////////////////////////////////////////////////
 //随机数算法
 function GetRandomInt(nMax)
 {
@@ -83,4 +421,83 @@ var Array49CardsAcient = [
 ];
 
 
-//
+////////////////////////////////////////////////////////////
+//补充数据、函数
+/*********************
+给select加option等
+*********************/
+function addOp(sel,v,t){ //给select对象加入option
+  var Op = document.createElement("OPTION");
+  Op.value=v;  Op.text=t;
+  sel.add(Op);
+}
+//60甲子
+var JiaZi  = new Array(
+"甲子",
+"乙丑",
+"丙寅",
+"丁卯",
+"戊辰",
+"己巳",
+"庚午",
+"辛未",
+"壬申",
+"癸酉",
+"甲戌",
+"乙亥",
+"丙子",
+"丁丑",
+"戊寅",
+"己卯",
+"庚辰",
+"辛巳",
+"壬午",
+"癸未",
+"甲申",
+"乙酉",
+"丙戌",
+"丁亥",
+"戊子",
+"己丑",
+"庚寅",
+"辛卯",
+"壬辰",
+"癸巳",
+"甲午",
+"乙未",
+"丙申",
+"丁酉",
+"戊戌",
+"己亥",
+"庚子",
+"辛丑",
+"壬寅",
+"癸卯",
+"甲辰",
+"乙巳",
+"丙午",
+"丁未",
+"戊申",
+"己酉",
+"庚戌",
+"辛亥",
+"壬子",
+"癸丑",
+"甲寅",
+"乙卯",
+"丙辰",
+"丁巳",
+"戊午",
+"己未",
+"庚申",
+"辛酉",
+"壬戌",
+"癸亥"
+ );
+//快捷函数，根据年数字获取甲子数
+function GetNianJiaZiShu(yy)
+{
+    //1504年在程序有效范围之前
+    var iJZ = (yy - 1984 + 6000000) % 60;
+    return iJZ;
+}

@@ -1,4 +1,4 @@
-//龙神诀不需要时间，这里纯粹是计时用的
+//龙神决不需要时间，这里纯粹是计时用的
 //程序理论适用时间段 1583 年 到 3199 年，即格里高利历后一年到3200前一年，3200年是否为闰年待定。
 //全局变量，把起始时间和结束时间改一下就可以更换排盘的年份范围，这里为最近的240年时间段。
 var gStartYear = 1924;
@@ -230,7 +230,7 @@ function InitChuShengNianFen()
      }
  }
  
- //依次抽取7张牌，洗牌是伪随机数，抽牌是与卦主点击时间相关的真随机数
+ //依次抽取7张牌，洗牌是伪随机数，抽牌是与决主点击时间相关的真随机数
  //卡牌变化时，图片跟着变
  function OnChoosingCard(objButton, nPic)
  {
@@ -339,14 +339,14 @@ function GetLongShenPanPaiHTML(arrJue)//决有七个
     strRet += "所占事情：" + strTemp + "<br>";
     //起决方式
     strRet += "起决方式：在线抽电子牌（洗牌伪随机，抽牌真随机）<br>";
-    //卦主性别、生年
-    strTemp = "卦主性别：" + document.getElementById("sGender").value
+    //决主性别、生年
+    strTemp = "决主性别：" + document.getElementById("sGender").value
         + "， 生年：" + sShengNian.options[sShengNian.selectedIndex].text;
     strRet += strTemp + "<br>";  
     //时间
     strRet += GetGGTimeStr() + "<br>";
     //开始放决名和描述
-    strRet += "龙神诀顺序和描述：<br>";
+    strRet += "龙神决顺序和描述：<br>";
     for(var i=0; i<7; i++)
     {
         strTemp = String(i+1) + "、" + Array49CardsAcient[ arrJue[i] ] + "<br>";

@@ -456,7 +456,7 @@ function CheckDuplicate(arrJue, ix)
         strTemp = PackQXWXText(strTemp,  qxjObj.arrQXWuXing[i] );
         if( 3 == qxjObj.arrQXWuXing[i] ) //金色看不清
         {
-            strTemp = "<span style='background-color: #ADFF2F;'>" + strTemp + "</span>";
+            strTemp = "<span style='background-color:  #0000FF;'>" + strTemp + "</span>";
         }
         curXingHTML += strTemp;
         //异星、同星判断
@@ -567,32 +567,207 @@ function GetShunNiType( qxjObj )
     return 0; 
 }
 
-//根据不重复的决名生成排盘字符串
-function GetLongShenPanPaiHTML(arrJue)//决有七个
+//根据七星决对象生成排盘的文本
+function GetQiXingPanPaiHTML(qxjObj)//决有七个
 {
     //结果字符串
     var strRet = "<br><div align=\"left\" style=\"line-height: 18pt; font-family: 宋体;\">"; 
     var strTemp = "";
+    var curJD = qxjObj.bzpp.JDBirth; //起卦的儒略日时间
     
     //占事
     strTemp = document.getElementById("tZhanShi").value;
     strRet += "所占事情：" + strTemp + "<br>";
     //起决方式
-    strRet += "起决方式：手工抽取纸牌决名<br>";
+    strRet += "起决方式：手工抽取星名<br>";
     //卦主性别、生年
     strTemp = "卦主性别：" + document.getElementById("sGender").value
         + "， 生年：" + sShengNian.options[sShengNian.selectedIndex].text;
     strRet += strTemp + "<br>";  
-    //时间
-    strRet += GetGGTimeStr() + "<br>";
-    //开始放决名和描述
-    strRet += "七星顺序和描述：<br>";
-    for(var i=0; i<7; i++)
+    //公历时间
+    strRet += GetGGTimeStr(curJD) + "<br>";
+    //农历时间
+    strRet += GetNNTimeStr(curJD) + "<br>";
+    //构造干支字符串
+    strTemp = "干支：" + GetBoldText( JiaZi[qxjObj.bzpp.iNianJZ] ) + "年"
+        + "　" + GetBoldText(  JiaZi[qxjObj.bzpp.iYueJZ] ) + "月" 
+        + "　" + GetFuchsiaText(GetBoldText( JiaZi[ qxjObj.bzpp.iRiJZ ] )) 
+        + "日　" 
+        + GetFuchsiaText(GetBoldText( JiaZi[ qxjObj.bzpp.iShiJZ ] ))
+        + "时" ;
+    strRet += strTemp + "<br><br>" ;
+    ////////////////////////////////////////////////
+    //总纲
+    strRet += "<b>一、断图总纲</b><br>";
+    //天时
+    strRet += "<b>天时：" +  WuXing[qxjObj.TianShiWX] + "</b><br>";
+    //顺逆、普通局类型
+    strRet += "<b>" +  QXJLeiXing[ qxjObj.typeShunNi ] 
+             + QXJLeiXingMiaoShu[qxjObj.typeShunNi] + "</b><br>";
+    //天枢星的位置，原本357，这里序号为246
+    if(     2 == qxjObj.posTianShu
+         || 4 == qxjObj.posTianShu
+         || 6 ==  qxjObj.posTianShu)
     {
-        strTemp = String(i+1) + "、" + Array49CardsAcient[ arrJue[i] ] + "<br>";
-        strRet += strTemp;
+        strTemp = "天枢在" + String( qxjObj.posTianShu + 1 )
+            + "：事情多数落空，测病或出家修道例外。";
+        strTemp =  GetBoldText( GetRedText(strTemp) );
+        strRet += strTemp + "<br>" ;
+    }
+    //顺天决顺时决一般不看异星、同星
+    //顺天1，顺时3
+    if( 1 == qxjObj.typeShunNi || 3 == qxjObj.typeShunNi )
+    {
+        //与太一全异判断
+        if(qxjObj.bTaiYiQuanYi)
+        {
+            strRet += "与太一星图全异：优先论顺决。<br>" ;
+        }
+        if(qxjObj.bJueShiQuanYi)
+        {
+            strRet += "与决时星图全异：优先论顺决。<br>" ;
+        }
+    }
+    else
+    {
+        //太一全异和决时全异
+         if(qxjObj.bTaiYiQuanYi)
+        {
+            strRet += GetBoldText(GetRedText("与太一星图全异：有违天道，大事不利，小事无妨。<br>")) ;
+        }
+        if(qxjObj.bJueShiQuanYi)
+        {
+            strRet += GetBoldText(GetRedText("与决时星图全异：不得天时，大事不利，小事无妨。<br>")) ;
+        }
     }
     strRet += "<br>";
+    /////////////////////////////////////
+    //开始放星名和描述
+    strRet += "<b>二、七星顺序和强弱</b>（4颗★及以上为强，其他为弱）<br>";
+    var strT2 = "";
+    for(var i=0; i<7; i++)
+    {
+        //星名
+        strTemp = String(i+1) + "、" + ArrayQiXingNames[ qxjObj.arrJue[i] ] + "，　五行";        
+        //五行
+        strTemp += ArrayQXWXPrefixStrs[ qxjObj.arrJue[i] ] + WuXing[qxjObj.arrQXWuXing[i]];
+        //强弱
+        strT2 = PackQXWXText(ArrayQiangRuo[ qxjObj.arrQXQiangRuoIndexs[i] ],  qxjObj.arrQXWuXing[i] );
+        if( 3 == qxjObj.arrQXWuXing[i] ) //金色看不清
+        {
+            strT2 = "<span style='background-color: #0000FF;'>" + strT2 + "</span>";
+        }
+        strTemp += "，　" +  strT2;
+        strTemp += "<br>";
+        //星相意义
+        strTemp += ArrayQiXingMiaoShu[ qxjObj.arrJue[i] ];
+        strTemp += "<br>";        
+        //开头结尾判断
+        if(0 == i )
+        {
+            //加开头
+            strTemp += "<b>" + ArrayQiXingStart[ qxjObj.arrJue[i] ] + "</b><br>" ;
+        }
+        if(6 == i)
+        {
+            //加结尾
+            strTemp += "<b>" + ArrayQiXingEnd[ qxjObj.arrJue[i] ] + "</b><br>" ;
+        }        
+        //添加
+        strRet += strTemp;
+    }
+    //补充顺天决、顺时决的提示
+    if( 1 == qxjObj.typeShunNi || 3 == qxjObj.typeShunNi )
+    {
+        strRet += GetFuchsiaText( GetBoldText("顺天决和顺时决例外，顺决不论何星结尾，都论大吉。") ) + "<br>";
+    }
+    strRet += "<br>";
+    
+    //与太一星图求异星
+    strRet += "<b>三、与太一星图求异星</b>（异星为事物发展的关键要素）<br>";
+    strRet += "主断图　太一星图　求异<br>";
+    var tyyxCount = 0; //异星计数
+    for(var i=0; i<7; i++)
+    {
+        if( qxjObj.arrTaiYiYiXing[i] > 0 ) //是异星
+        {
+            strTemp = ArrayQiXingNames[qxjObj.arrJue[i]] + "　→　" 
+                     + ArrayQiXingNames[TaiYiXingTu[i]] + "　　异";
+            strTemp = GetRedText( GetBoldText(strTemp) );
+            tyyxCount++;
+        }
+        else
+        {
+            //不是异星
+            strTemp = ArrayQiXingNames[qxjObj.arrJue[i]] + "　　　" 
+                     + ArrayQiXingNames[TaiYiXingTu[i]] + "　　==";
+        }
+        //添加字符串
+        strRet += strTemp + "<br>";
+    }
+    strTemp = "太一异星计数：" + String( tyyxCount );
+    if( tyyxCount >= 7 )
+    {
+        strTemp += "（与太一星图全异）";
+    }
+    else if( tyyxCount < 1 ) //顺天决
+    {
+        strTemp += "（顺天决）";
+    }
+    strRet += strTemp + "<br>";
+    strRet += "<br>";
+    
+    //与决时星图求同星
+    strRet += "<b>四、与决时星图求同星</b>（同星为事物发展的关键时间点）<br>";
+    strRet += "主断图　决时星图　求同<br>";
+    var jstxCount = 0; //决时同星计数
+    for(var i=0; i<7; i++)
+    {
+        if( qxjObj.arrJueShiTongXing[i] > 0 ) //是决时同星
+        {
+            strTemp = ArrayQiXingNames[qxjObj.arrJue[i]] + "　　　" 
+                     + ArrayQiXingNames[ qxjObj.curJueShiTu[i] ] + "　　同";
+            strTemp = GetGreenText( GetBoldText(strTemp) );
+            jstxCount++;
+        }
+        else
+        {
+            //不是同星
+            strTemp = ArrayQiXingNames[qxjObj.arrJue[i]] + "　→　" 
+                     + ArrayQiXingNames[ qxjObj.curJueShiTu[i] ] + "　　×";
+        }
+        //添加字符串
+        strRet += strTemp + "<br>";
+    }
+    strTemp = "决时同星计数：" + String( jstxCount );
+    if( jstxCount >= 7 ) //全是同星
+    {
+        strTemp += "（顺时决）";
+    }
+    else if( jstxCount < 1 ) //全是异星
+    {
+        strTemp += "（与决时星图全异）";
+    }
+    strRet += strTemp + "<br>";
+    strRet += "<br>";
+    
+    //同异复星判断
+    strRet += "<b>五、同异复星列表</b>（复星为事物发展的重大关口）<br>";
+    var fxCount = 0; //决时同星计数
+    for(var i=0; i<7; i++)
+    {
+        if( qxjObj.arrTongYiFuXing[i] >= 3 ) //加和是复星
+        {
+            strTemp = "第" + String(i+1) + "个："
+                    + GetFuchsiaText( GetBoldText(ArrayQiXingNames[qxjObj.arrJue[i]])) ;
+            strRet += strTemp + "<br>";
+            fxCount++;
+        }
+    }
+    //计数
+    strTemp = "同异复星计数：" + String(fxCount) + "<br>";    
+    strRet += strTemp + "<br>";
+
     //返回
     return strRet;
 }
@@ -637,7 +812,7 @@ var ArrayQiXingWuXing = [
     -1, -1, 4, 0, 1, 2, 3
 ];//有，归，水，木，火，土，金
 var ArrayQXWXPrefixStrs = [
-    "有", "归", "　","　","　","　","　"
+    "有", "归", "：","：","：","：","："
 ];
 
 //七星描述
@@ -740,10 +915,10 @@ var QXJLeiXing = [
 //七星决的类型描述
 var QXJLeiXingMiaoShu = [
   "　",//0
-  "：顺应天道而行，吉利可行。",//1
-  "：行事不合天道，直接否决。",//2
-  "：顺应时机而行，吉利可行。",//3
-  "：行事不合时机，直接否决。" //4
+  "<span style='color: green; font-weight: bold;'>：顺应天道而行，吉利可行。</span>",//1
+  "<span style='color: red; font-weight: bold;'>：行事不合天道，直接否决。</span>",//2
+  "<span style='color: green; font-weight: bold;'>：顺应时机而行，吉利可行。</span>",//3
+  "<span style='color: red; font-weight: bold;'>：行事不合时机，直接否决。</span>" //4
 ];
 
 //太一异星、决时同星，同异复星

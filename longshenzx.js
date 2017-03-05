@@ -358,6 +358,7 @@ function GetLongShenPanPaiHTML(arrJue)//决有七个
 }
 
 /////////////////////////////////////////////////////////////////
+////有更高精度计时器，但是手机浏览器不一定支持、苹果系统也不支持：https://developer.mozilla.org/en-US/docs/Web/API/Performance/now
 //随机数算法
 function GetRandomInt(nMax)
 {

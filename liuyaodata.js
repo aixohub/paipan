@@ -346,13 +346,13 @@ function Get64GuaMing(ix)
     }
     var str = Array64Gua[ix][0];
     //调整为五个汉字宽度
-    if( str.length < 4)
+    if( str.length < 4)//三个字
     {
         str = "&emsp;" + str + "&emsp;";//补两个汉字宽度
     }
-    else
+    else//四个字
     {
-        str = "&ensp;" + str + "&ensp;";//补两个字母宽度
+        str = "&emsp;" + str ;//补一个汉字宽度
     }
     return str;    
 }
@@ -845,15 +845,17 @@ var TuiShenArray = [
 var ShouGongYaoStrs = [
   "▅▅&emsp;▅▅&emsp;",//少阴
   "▅▅▅▅▅&emsp;",    //少阳
-  "▅▅&emsp;▅▅×",    //老阴
+  "▅▅&emsp;▅▅Ⅹ",    //老阴
   "▅▅▅▅▅〇"   //老阳
 ];
 //var SpaceEN2 = "&emsp;";//双英空格
 function GetLiuYaoHTML(bzpp, lypp)
 {
     //排盘的HTML字符串
-    var strResult =  "<div style=\"line-height: 18pt;margin-left: 55px;margin-right: 55px; font-family: 宋体;\">"; 
+    var strResult =  "<div align='left' style='line-height: 18pt; font-family: 宋体;'>"; 
     var strTemp = "";
+    //不换行标记开始
+    strResult += "<span style='white-space: nowrap;'>";
     //打印起卦占事、起卦方式、性别、生年
     strTemp = "所占事情：" + lypp.strZhanShi + CheckLiuNianGua(lypp.strZhanShi) + "<br>";
     
@@ -898,15 +900,15 @@ function GetLiuYaoHTML(bzpp, lypp)
     strResult += strTemp + "<br>";
     //排卦宫
     strTemp = "六神" + GetNSpace(2) + "伏"+ GetNSpace(1) + "神" + GetNSpace(2) 
-        + "&ensp;" + BaGua[ Array64Gua[lypp.bgIndex][1] ] + "宫" 
-        + GongNeiBaGuaMingChen[ Array64Gua[lypp.bgIndex][2] ] + "&ensp;" //对齐爻
+        + "&emsp;" + BaGua[ Array64Gua[lypp.bgIndex][1] ] + "宫" 
+        + GongNeiBaGuaMingChen[ Array64Gua[lypp.bgIndex][2] ]  //对齐爻
         + GetNSpace(1) //对齐OX
         + GetNSpace(5)  //对齐六亲
         + GetNSpace(1) + GetNSpace(1) //对齐世应
         + GetBlackText( GetNSpace(2) ) +  GetNSpace(1) //对齐之化
         //再加后卦
-        + "&ensp;" + BaGua[ Array64Gua[lypp.zgIndex][1] ] + "宫" 
-        + GongNeiBaGuaMingChen[ Array64Gua[lypp.zgIndex][2] ] + "&ensp;" //对齐爻
+        + "&emsp;" + BaGua[ Array64Gua[lypp.zgIndex][1] ] + "宫" 
+        + GongNeiBaGuaMingChen[ Array64Gua[lypp.zgIndex][2] ]  //对齐爻
         + GetNSpace(1) //对齐OX
         + GetNSpace(5) //对齐后卦六亲
     ; 
@@ -935,11 +937,14 @@ function GetLiuYaoHTML(bzpp, lypp)
         strResult += strTemp + "<br>";
     }
     strResult += "<br>";
+    strResult += "</span>"; //不换行标记的末尾
     //添加看卦提示信息
     strResult += GetKanGuaTiShiInfo(bzpp, lypp);
     strResult += "<br>";
     //补上末尾的标签
     strResult += "<br></div>";
+    //替换中文空格，适应部分手机浏览器字体
+    strResult = strResult.replace(/&emsp;/g, "　");
     
     //返回
     return strResult;
@@ -1130,8 +1135,10 @@ function PackShiYingPuColor(text, ix)
 function GetLiuYaoHTMLQuanJingGua(bzpp, lypp)
 {
     //排盘的HTML字符串
-    var strResult =  "<div style=\"line-height: 18pt;margin-left: 55px;margin-right: 55px; font-family: 宋体;\">"; 
+    var strResult =  "<div align='left' style='line-height: 18pt; font-family: 宋体;'>"; 
     var strTemp = "";
+    //不换行标记开始
+    strResult += "<span style='white-space: nowrap;'>";
     //打印起卦占事、起卦方式、性别、生年
     strTemp = "所占事情：" + lypp.strZhanShi + CheckLiuNianGua(lypp.strZhanShi) + "<br>";
     
@@ -1171,8 +1178,8 @@ function GetLiuYaoHTMLQuanJingGua(bzpp, lypp)
     strResult += strTemp + "<br>";
     //排卦宫
     strTemp = "六神" + GetNSpace(2) + "伏"+ GetNSpace(1) + "神" + GetNSpace(2) 
-        + "&ensp;" + BaGua[ Array64Gua[lypp.bgIndex][1] ] + "宫" 
-        + GongNeiBaGuaMingChen[ Array64Gua[lypp.bgIndex][2] ] + "&ensp;" //对齐爻
+        + "&emsp;" + BaGua[ Array64Gua[lypp.bgIndex][1] ] + "宫" 
+        + GongNeiBaGuaMingChen[ Array64Gua[lypp.bgIndex][2] ]  //对齐爻
         + GetNSpace(1) //对齐OX
         + GetNSpace(5) //对齐六亲
         + GetNSpace(1) + GetNSpace(1) //对齐世应
@@ -1194,12 +1201,14 @@ function GetLiuYaoHTMLQuanJingGua(bzpp, lypp)
         strResult += strTemp + "<br>";
     }
     strResult += "<br>";
+    strResult += "</span>"; //不换行标记的末尾
     //添加看卦提示信息
     strResult += GetKanGuaTiShiInfo(bzpp, lypp);
     strResult += "<br>";
     //补上末尾的标签
     strResult += "<br></div>";
-    
+    //替换中文空格，适应部分手机浏览器字体
+    strResult = strResult.replace(/&emsp;/g, "　");
     //返回
     return strResult;
 }

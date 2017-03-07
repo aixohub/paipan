@@ -313,9 +313,10 @@ function CalcGuiCangPanPai()
     //起星地支序号
     var iStartStar = idDayJZ % 12;  //日支序号
     
-    var strResult = "<div style=\"margin-left: 55px;margin-right: 55px;line-height: 18pt; font-family: 宋体;\">"; 
+    var strResult = "<div align='left' style='line-height: 18pt; font-family: 宋体;'>"; 
     var strTemp = "";
-   
+    //爻的部分不换行
+    strResult += "<span style='white-space: nowrap;'>";
     //起卦时间显示
     strTemp = "起卦时间：" + sYear.value + " 年 " + 
             sMonth.value + " 月 " + 
@@ -427,7 +428,8 @@ function CalcGuiCangPanPai()
     //第六排，普通
     strTemp = PackYaoLine(guiYao[1], idXing[1], guiYao[12], idXing[12]) ;
     strResult += strTemp;
-    strResult += "<br>";
+    strResult += "<br>";    
+    strResult += "</span>"; //不换行标记的末尾
     //开始加卦辞
     strResult += "<br>";
     strTemp = GetGuiCangGuaYi(iQianGua, iHouGua);
@@ -443,10 +445,12 @@ function CalcGuiCangPanPai()
     //相关术语
     strTemp = Get12XingChuDong(guiYao, idXing);
     strResult += strTemp;
-    strResult += "<br>";
+    strResult += "<br></div>"; //排盘结束
+    //替换中文空格，适应部分手机浏览器字体
+    strResult = strResult.replace(/&emsp;/g, "　");
     //
     //设置到界面上
-    AllText.innerHTML = strResult + "</div>";
+    AllText.innerHTML = strResult;
     //执行自动复制到剪贴板，IE9和Chrome支持，火狐测试不行。
     document.execCommand("selectAll");  //全选
     document.execCommand("copy");       //复制

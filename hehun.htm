@@ -15,22 +15,31 @@ and open the template in the editor.
             a:link{text-decoration: none; color: dodgerblue;}
             a:visited{text-decoration: none; color: dodgerblue; }
             a:hover{text-decoration: none; color: Fuchsia; }
+            table{
+                margin-left: auto;
+                margin-right: auto;
+                min-width: 600px;
+                max-width: 800px;
+            }
         </style>        
     </head>
     <body>
         <div id="header">
             <center>
+            <table><tr><td align="center">
             <h3>
                 <a href="http://www.chinaxuanmen.com/" target="_blank">中华玄门网</a>
                 · <a href="index.htm" target="_blank">排盘首页</a>
                 · <a href="hehun.htm" style="color: red;">公历排合婚</a>
                 · <a href="hehunnl.htm" >农历排合婚</a>
             </h3>
+            </td></tr></table>
             </center>
         </div>
-        
+        <center>  <!-- 排盘页面整个是一张表格 -->
+        <table><tr><td align="center">
         <div id="AllText">
-        <center>          
+                
         <div id="selectparas">
             <form>
             男方出生时间：公历 
@@ -266,8 +275,8 @@ and open the template in the editor.
         </div>
         
         <br>
-        </center>
-        <div id="paipantext" style="line-height: 18pt; margin-left: 55px; margin-right: 55px;">
+        
+        <div id="paipantext" align="left" style="line-height: 18pt;">
         排盘说明：
         <ul>
         <li>合婚程序仅供娱乐，切勿执着分数，无论分数高低都有可能结婚，缘分自有定数，各尽本心。</li>
@@ -276,17 +285,22 @@ and open the template in the editor.
         <li>如需使用真太阳时，请在
             <a href="bazi.htm" target="new">八字排盘</a>
             页面先进行真太阳时的排盘，然后将真太阳时间作为合婚的时间即可。</li>
-        <li>建议在最新的 Chrome、Firefox、Safari 或 IE9 以上浏览器访问本页面进行排盘。</li>
+        <li><span style="color: blue; ">手机访问请使用搜狗浏览器、UC浏览器、绿茶浏览器或最新的Chrome浏览器访问本页面排盘，这几款浏览器默认使用等宽字体适合显示排盘。
+            手机上如果网页显示不完整请缩小页面。</span><br>
+            电脑访问建议在最新的 Chrome、Firefox、Safari 或 IE9 以上浏览器访问本页面进行排盘。</li>
         <li>请注意本页面纳音古法合婚是汉族传承的，对少数民族可能不适用。</li>
         </ul>
         </div>
         <br>
         
         </div><!--//上面是排盘HTML文本，下面是绘图区域-->
+        <div align="left">
+        <canvas id="syCanvas" width="10" height="10"></canvas>
+        </div>
+        <div id="YunShiHeHunShuoMing" align="left" style="font-size: small;">  </div>
         
-        <canvas id="syCanvas" width="10" height="10" style="margin-left: 55px; margin-right: 55px;"></canvas>
-        <div id="YunShiHeHunShuoMing" style="margin-left: 55px; margin-right: 55px; font-size: small;">  </div>
-        
+        </td></tr></table>
+        </center>
         <!--//上面是绘图预留，下面是脚本-->
         <!--js1S-->
         <script src=tools.js></script><!--工具函数-->

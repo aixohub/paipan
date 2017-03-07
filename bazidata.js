@@ -793,9 +793,9 @@ function GetPuTongSuiYun(bzpp)
         arrayDaYunJiaZi[i] = (iQiYunJZ + i*iYunDelta + 60) % 60;
         strDaYunJiaZi += JiaZi[ arrayDaYunJiaZi[i] ] + SpaceEN2 + SpaceEN2;
         strDaYunNaYin += NaYin[ arrayDaYunJiaZi[i] ] + SpaceEN2;
-        strDaYunZhouSui += String(qiyunZhouSui + i * 10) + SpaceEN2 + SpaceEN2 + SpaceEN2;
-        strDaYunQiNian += String( qiyunGLNian + i * 10) + SpaceEN2 + SpaceEN2;
-        strDaYunZhiNian += String( qiyunGLNian + 9 + i * 10) + SpaceEN2 + SpaceEN2;
+        strDaYunZhouSui += PackSmallNumber(String(qiyunZhouSui + i * 10)) + SpaceEN2 + SpaceEN2 + SpaceEN2;
+        strDaYunQiNian += PackSmallNumber(String( qiyunGLNian + i * 10)) + SpaceEN2 + SpaceEN2;
+        strDaYunZhiNian += PackSmallNumber(String( qiyunGLNian + 9 + i * 10)) + SpaceEN2 + SpaceEN2;
     }
     //添加到结果串
     strRet += GetRedText(strDaYunJiaZi) + "<br>" ;
@@ -838,6 +838,45 @@ function GetPuTongSuiYun(bzpp)
     }
     strRet += "岁运并临：" + strTemp;
     strRet += "<br>" ;    
+    return strRet;
+}
+//判断手机系统
+var gIsPhone = false;
+CheckIsPhone(); //判断一下是否为手机浏览器
+function CheckIsPhone()
+{
+    //只判断windows系统，其他都当作是手机的
+    if( navigator.platform == "Win32" || navigator.platform == "Windows" )
+    {
+        gIsPhone = false;
+    }
+    else
+    {
+        gIsPhone = true;
+    }
+    //alert(navigator.platform);
+}
+function PackSmallNumber(text) //适应手机排版，数字显示小一些
+{
+    var strRet = "";
+    if(gIsPhone)//手机排盘缩小数字
+    {
+        if(text.length >= 4)
+        {
+            strRet += "<span style='margin-left:-3.5px;'>";
+        }
+        else
+        {
+            strRet += "<span style='margin-left:-2px;'>";
+        }
+    }
+    else //普通电脑排盘
+    {
+        strRet += "<span style='font-size: 100%;'>";
+    }
+
+    strRet += text;
+    strRet += "</span>";
     return strRet;
 }
 
@@ -907,9 +946,9 @@ function GetGaoJiSuiYun(bzpp)
         arrayDaYunJiaZi[i] = (iQiYunJZ + (i%5)*iYunDelta + 60) % 60;
         strDaYunJiaZi += JiaZi[ arrayDaYunJiaZi[i] ] + SpaceEN2 + SpaceEN2;
         strDaYunNaYin += NaYin[ arrayDaYunJiaZi[i] ] + SpaceEN2;
-        strDaYunZhouSui += String( 0 + i * 12) + SpaceEN2 + SpaceEN2 + SpaceEN2;
-        strDaYunQiNian += String( qiyunGLNian + i * 12) + SpaceEN2 + SpaceEN2;
-        strDaYunZhiNian += String( qiyunGLNian + 11 + i * 12) + SpaceEN2 + SpaceEN2;
+        strDaYunZhouSui += PackSmallNumber(String( 0 + i * 12)) + SpaceEN2 + SpaceEN2 + SpaceEN2;
+        strDaYunQiNian += PackSmallNumber(String( qiyunGLNian + i * 12)) + SpaceEN2 + SpaceEN2;
+        strDaYunZhiNian += PackSmallNumber(String( qiyunGLNian + 11 + i * 12)) + SpaceEN2 + SpaceEN2;
     }
     //添加到结果串
     strRet += GetRedText(strDaYunJiaZi) + "<br>" ;
@@ -1253,7 +1292,7 @@ function  GetGLPaiPanHTML(birthJD, strGender, strBirthShengFen, strBirthShiXian,
         return "<br>时间段不对，无法进行八字排盘。<br>";
     }
     //排盘的HTML字符串
-    var strResult =  "<div style=\"margin-left: 55px;margin-right: 55px; font-family: 宋体;\">"; 
+    var strResult =  "<div align='left' style='font-family: 宋体;'>"; 
     var strTemp = "";
     //不能用 JD 对象存东西，要用 DD，JD对象会在其他计算中被修改，DD是新对象，不会被改
     var myDD = JD.DD(birthJD);
@@ -1262,6 +1301,8 @@ function  GetGLPaiPanHTML(birthJD, strGender, strBirthShengFen, strBirthShiXian,
     //进行八字排盘
     var bzpp = CalcBaZiObject(birthJD, strGender, jingdu, useZTY);
     
+    //不换行标记开始
+    strResult += "<span style='white-space: nowrap;'>";
     //开始填充排盘字符串
     strTemp = "命主：某人， 性别：<b>" + strGender 
             + "</b>， 真生肖：<b>" + DZShengXiao[bzpp.iNianJZ%12]
@@ -1381,6 +1422,8 @@ function  GetGLPaiPanHTML(birthJD, strGender, strBirthShengFen, strBirthShiXian,
     strResult += GetNaYinFangWei(bzpp);
     strResult += "<br>";
     
+    strResult += "</span>"; //不换行标记的末尾
+    
     //先计算元神对象
     var aYuanShen = CalcYuanShenQiangDuObject(bzpp);
     
@@ -1389,6 +1432,8 @@ function  GetGLPaiPanHTML(birthJD, strGender, strBirthShengFen, strBirthShiXian,
     strResult += "<br>";
     //补上末尾的标签
     strResult += "</div>";
+    //替换中文空格，适应部分手机浏览器字体
+    strResult = strResult.replace(/&emsp;/g, "　");
      
     //绘图
     var painter = syCanvas.getContext("2d");

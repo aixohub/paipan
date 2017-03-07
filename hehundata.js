@@ -203,9 +203,9 @@ function GetGaoJiBaZiJianPai(bzpp)   //获取高级八字简排
         arrayDaYunJiaZi[i] = (iQiYunJZ + (i%5)*iYunDelta + 60) % 60;
         strDaYunJiaZi += JiaZi[ arrayDaYunJiaZi[i] ] + SpaceEN2 + SpaceEN2;
         strDaYunNaYin += NaYin[ arrayDaYunJiaZi[i] ] + SpaceEN2;
-        strDaYunZhouSui += String( 0 + i * 12) + SpaceEN2 + SpaceEN2 + SpaceEN2;
-        strDaYunQiNian += String( qiyunGLNian + i * 12) + SpaceEN2 + SpaceEN2;
-        //strDaYunZhiNian += String( qiyunGLNian + 11 + i * 12) + SpaceEN2 + SpaceEN2;
+        strDaYunZhouSui += PackSmallNumber(String( 0 + i * 12)) + SpaceEN2 + SpaceEN2 + SpaceEN2;
+        strDaYunQiNian += PackSmallNumber(String( qiyunGLNian + i * 12)) + SpaceEN2 + SpaceEN2;
+        //strDaYunZhiNian += PackSmallNumber(String( qiyunGLNian + 11 + i * 12)) + SpaceEN2 + SpaceEN2;
     }
     //添加到结果串
     strResult += GetRedText(strDaYunJiaZi) + "<br>" ;
@@ -220,8 +220,10 @@ function GetGaoJiBaZiJianPai(bzpp)   //获取高级八字简排
 function GetHeHunHTML(bzppNan, bzppNv, bDraw, syCanvas)//排盘不用真太阳
 {
     //结果字符串
-    var strResult =  "<div style=\"margin-left: 55px;margin-right: 55px; font-family: 宋体;\">"; 
+    var strResult =  "<div align='left' style='font-family: 宋体;'>"; 
     var strTemp = "";
+    //不换行标记开始
+    strResult += "<span style='white-space: nowrap;'>";
     //男命信息
     strResult += GetGaoJiBaZiJianPai(bzppNan); 
     strResult += "<br>";
@@ -230,6 +232,7 @@ function GetHeHunHTML(bzppNan, bzppNv, bDraw, syCanvas)//排盘不用真太阳
     strResult += GetGaoJiBaZiJianPai(bzppNv); 
     strResult += "<br>";
     
+    strResult += "</span>"; //不换行标记的末尾
     //计算合婚分数
     var scoreAll = GetYuanJuHeHunScore(bzppNan, bzppNv);
     scoreAll += 1;  //调整到101
@@ -311,6 +314,8 @@ function GetHeHunHTML(bzppNan, bzppNv, bDraw, syCanvas)//排盘不用真太阳
     strResult += "</ul>";
     //补上末尾的标签
     strResult += "</div>";
+    //替换中文空格，适应部分手机浏览器字体
+    strResult = strResult.replace(/&emsp;/g, "　");
     
      //绘图
     var painter = syCanvas.getContext("2d");

@@ -15,11 +15,18 @@ and open the template in the editor.
             a:link{text-decoration: none; color: dodgerblue;}
             a:visited{text-decoration: none; color: dodgerblue; }
             a:hover{text-decoration: none; color: Fuchsia; }
+            table{
+                margin-left: auto;
+                margin-right: auto;
+                min-width: 600px;
+                max-width: 800px;
+            }
         </style>
     </head>
     <body>
         <div id="header">
             <center>
+            <table><tr><td align="center">
             <h3>
                 <a href="http://www.chinaxuanmen.com/" target="_blank">中华玄门网</a>
                 · <a href="index.htm" target="_blank">排盘首页</a>
@@ -28,11 +35,14 @@ and open the template in the editor.
                 · <a href="liuyaosz.htm" style="color: red;">数字起卦</a>
                 · <a href="liuyaohz.htm">汉字起卦</a>
             </h3>
+            </td></tr></table>
             </center>
         </div>
         
+        <center>  <!-- 排盘页面整个是一张表格 -->
+        <table><tr><td align="center">
         <div id="AllText">
-        <center>          
+                
         <div id="selectparas">
             <form>
             <input id="rdTimeGG" type="radio" name="rdTime" value="0" checked="checked" onchange="OnGLNLChanged();">
@@ -272,8 +282,8 @@ and open the template in the editor.
         </div>
         
         <br>
-        </center>
-        <div id="paipantext" style="line-height: 18pt; margin-left: 55px; margin-right: 55px;">
+       
+        <div id="paipantext" align="left" style="line-height: 18pt;">
         排盘说明：
         <ul>
             <li><span style="color: red"><b>注意可占与不可占的事情：</b></span><br>
@@ -290,12 +300,17 @@ and open the template in the editor.
             先记下起卦时间（通常用公历）和所占事情、自己性别、生年；
             集中意念到所占事情上约一分钟，然后报出一个数字（仅限0和正整数）进行排盘，将卦发到中华玄门网求测即可。</li>
         <li>如需测流年卦，请在“起卦占事”里填写有效年份（通常占本年或下一年）的 4 位数字，比如 2017，其他起卦步骤同上。</li>        
-        <li>建议在最新的 Chrome、Firefox、Safari 或 IE9 以上浏览器访问本页面进行排盘。</li>
+        <li><span style="color: blue; ">手机访问请使用搜狗浏览器、UC浏览器、绿茶浏览器或最新的Chrome浏览器访问本页面排盘，这几款浏览器默认使用等宽字体适合显示排盘。
+            手机上如果网页显示不完整请缩小页面。</span><br>
+            电脑访问建议在最新的 Chrome、Firefox、Safari 或 IE9 以上浏览器访问本页面进行排盘。</li>
         </ul>
         </div>
         <br>
         
         </div><!--//上面是HTML文本，下面是脚本-->
+        
+        </td></tr></table>
+        </center>
         <!--js1S-->
         <script src=tools.js></script><!--工具函数-->
         <script src=eph0.js></script> <!--天文常数等-->

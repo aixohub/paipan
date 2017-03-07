@@ -845,7 +845,7 @@ var TuiShenArray = [
 var ShouGongYaoStrs = [
   "育育&emsp;育育&emsp;",//屾秝
   "育育育育育&emsp;",    //屾栠
-  "育育&emsp;育育ｒ",    //橾秝
+  "育育&emsp;育育肓",    //橾秝
   "育育育育育��"   //橾栠
 ];
 //var SpaceEN2 = "&emsp;";//邧荎諾跡
